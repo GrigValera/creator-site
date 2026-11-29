@@ -36,9 +36,9 @@ export function SiteHeader() {
     </div>
   </header>
     <nav className={styles.mobileDock} aria-label="Быстрые действия">
-      <a href="#tasks"><span>01</span>Решения</a>
-      <a href="#estimate"><span>02</span>Состав</a>
-      <a href="#contact"><span>03</span>Связаться</a>
+      <a href="#tasks">Решения</a>
+      <a href="#estimate">Подбор</a>
+      <a href="#contact">Связаться</a>
     </nav>
   </>
 }
