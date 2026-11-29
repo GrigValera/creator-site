@@ -1,8 +1,8 @@
-.action { border: 1px solid transparent; border-radius: .5rem; display: inline-flex; align-items: center; justify-content: center; min-height: 3.1rem; padding: .78rem 1.1rem; text-decoration: none; font-weight: 700; line-height: 1.2; transition: background .2s, border-color .2s, color .2s, transform .2s; }
+.action { border: 1px solid transparent; display: inline-flex; align-items: center; justify-content: center; min-height: 3.1rem; padding: .78rem 1.1rem; text-decoration: none; font-weight: 700; line-height: 1.2; transition: background .2s, border-color .2s, color .2s, transform .2s; }
 .action:hover { transform: translateY(-2px); }
 .primary { background: var(--signal); color: var(--ink); }
-.primary:hover { background: #FFD0BA; }
+.primary:hover { background: #E6FF91; }
 .secondary { border-color: #A7B3C3; color: #fff; }
-.secondary:hover { background: #2B3851; border-color: #fff; }
+.secondary:hover { background: #29423E; border-color: #fff; }
 .outline { border-color: var(--line); color: var(--ink); }
-.outline:hover { background: #F2E7DE; }
+.outline:hover { background: #E8F1D0; }

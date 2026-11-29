@@ -7,19 +7,19 @@
 
 :root {
   font-family: 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif;
-  color: #182238;
-  background: #F7F5F0;
+  color: #142624;
+  background: #F5F4EE;
   font-synthesis: none;
-  --ink: #182238;
-  --muted: #515C6D;
-  --paper: #F7F5F0;
+  --ink: #142624;
+  --muted: #425956;
+  --paper: #F5F4EE;
   --white: #fff;
-  --line: #CCD2DA;
-  --signal: #FFB38F;
-  --signal-strong: #B44325;
-  --dark: #182238;
-  --purple: #182238;
-  --accent: #FFB38F;
+  --line: #BAC8C3;
+  --signal: #D5F36A;
+  --signal-strong: #315C25;
+  --dark: #142624;
+  --purple: #142624;
+  --accent: #D5F36A;
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 5.75rem; }

@@ -1,38 +1,30 @@
 import { Action } from '../../shared/ui/Action'
-import gestiaScreen from '../../assets/gestia-screen.jpg'
-import shopScreen from '../../assets/shop-screen.jpg'
 import layout from '../../shared/layout/Section.module.css'
 import styles from './Hero.module.css'
-
-const projects = [
-  { id: 'gestia', name: 'Гестия', type: 'Лендинг услуг', image: gestiaScreen },
-  { id: 'mymyshop', name: 'MyMyShop', type: 'Интернет-магазин', image: shopScreen },
-]
 
 export function Hero() {
   return <div className={styles.heroBand}>
     <section className={`${layout.bound} ${styles.hero}`} aria-labelledby="headline">
       <div className={styles.copy}>
-        <p className={styles.eyebrow}>Цифровая студия CREATOR</p>
-        <h1 id="headline">Создаём сайты, которые <span>работают на вашу задачу.</span></h1>
-        <p className={styles.intro}>Лендинги, магазины, веб-приложения и интеграции — от первого разговора до рабочего запуска.</p>
-        <div className={styles.actions}>
-          <Action href="#contact">Обсудить проект</Action>
-          <a href="#solutions" className={styles.textLink}>Выбрать формат</a>
+        <p className={styles.eyebrow}><span className={styles.eyebrowLine} /> Цифровая студия CREATOR</p>
+        <h1 id="headline">Сайты и сервисы <em>с характером.</em> Сделаны под вашу задачу.</h1>
+        <div className={styles.heroBottom}>
+          <p className={styles.intro}>Проектируем, создаём и запускаем лендинги, магазины, веб-приложения и интеграции.</p>
+          <div className={styles.actions}>
+            <Action href="#contact">Обсудить проект</Action>
+            <a href="#solutions" className={styles.textLink}>Выбрать формат <span aria-hidden="true">↗</span></a>
+            <small>Первичная консультация бесплатно</small>
+          </div>
         </div>
-        <p className={styles.consultation}>Первичная консультация бесплатно</p>
       </div>
-      <div className={styles.signature} aria-hidden="true">
-        <svg viewBox="0 0 300 300" focusable="false"><path d="M177 19 65 157h79l-23 124 114-141h-80z" /></svg>
-        <span>Идея<br />Дизайн<br />Запуск</span>
+      <div className={styles.art} aria-hidden="true">
+        <span className={styles.artTop}>CREATOR / DIGITAL STUDIO</span>
+        <svg className={styles.artBolt} viewBox="0 0 400 520" focusable="false">
+          <path d="M218 6 63 274h123l-28 240 179-297H214z" />
+        </svg>
+        <span className={styles.artBottom}>Идея <i /> Дизайн <i /> Запуск</span>
       </div>
-      <div className={styles.workStrip} role="group" aria-label="Примеры работ">
-        <p className={styles.stripLabel}>Посмотрите<br />наши проекты</p>
-        {projects.map(project => <a key={project.id} href={`#work-${project.id}`} className={styles.projectLink}>
-          <img src={project.image} alt="" width="320" height="180" loading="lazy" />
-          <span><small>{project.type}</small><strong>{project.name}</strong></span>
-        </a>)}
-      </div>
+      <div className={styles.baseline} aria-hidden="true"><span>01 / САЙТЫ</span><span>02 / ПРИЛОЖЕНИЯ</span><span>03 / ИНТЕГРАЦИИ</span></div>
     </section>
   </div>
 }

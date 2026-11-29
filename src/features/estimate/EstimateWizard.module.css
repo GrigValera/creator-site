@@ -1,4 +1,4 @@
-.config { border: 1px solid var(--line); background: #fff; border-radius: 12px; color: var(--ink); overflow: hidden; }
+.config { border: 1px solid var(--line); background: #fff; color: var(--ink); overflow: hidden; }
 .progress { margin: 0; padding: 20px 26px 0; display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; list-style: none; gap: 8px; }
 .progress li { border-bottom: 4px solid var(--line); padding: 0 0 10px; font-size: .88rem; color: var(--muted); }
 .progress [aria-current] { border-color: var(--signal-strong); color: var(--ink); font-weight: 700; }
@@ -7,9 +7,9 @@
 .panel h3:focus { outline: none; }
 .hint { margin-top: 8px; color: var(--muted); }
 .actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; margin-top: 20px; }
-.next, .back { display: inline-flex; align-items: center; justify-content: center; border-radius: 9px; min-height: 45px; border: 1px solid transparent; padding: 8px 18px; text-decoration: none; font-weight: 700; }
+.next, .back { display: inline-flex; align-items: center; justify-content: center; min-height: 45px; border: 1px solid transparent; padding: 8px 18px; text-decoration: none; font-weight: 700; }
 .next { color: var(--ink); background: var(--signal); }
-.next:hover:not(:disabled) { background: #FFD0BA; }
+.next:hover:not(:disabled) { background: #E6FF91; }
 .next:disabled { background: #E7EAF0; color: var(--muted); cursor: default; }
 .back { background: white; border-color: var(--line); color: var(--ink); }
 .result { display: grid; gap: 10px; margin-top: 14px; color: var(--muted); }
