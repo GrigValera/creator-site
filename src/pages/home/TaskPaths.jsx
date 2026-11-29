@@ -32,7 +32,6 @@ export function TaskPaths({ onSelect }) {
         <a href={href} className={styles.path} onClick={route ? () => onSelect(route, project) : undefined}>
           <span className={styles.number} aria-hidden="true">0{index + 1}</span>
           <span className={styles.copy}><strong>{title}</strong><span>{description}</span></span>
-          <span className={styles.arrow} aria-hidden="true">↗</span>
         </a>
       </li>)}
     </ul>

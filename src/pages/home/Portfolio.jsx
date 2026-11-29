@@ -10,7 +10,7 @@ export function Portfolio() {
       {works.map(item => <article id={`work-${item.id}`} className={styles.work} key={item.id}>
         <a className={styles.screen} href={item.preview.url} target="_blank" rel="noopener" aria-label={`Посмотреть проект ${item.name}, в новой вкладке`}>
           <img src={item.image} alt={`Экран проекта ${item.name}`} loading="lazy" width={item.id === 'gestia' ? '1265' : '1200'} height={item.id === 'gestia' ? '720' : '600'} />
-          <span>Смотреть проект <span aria-hidden="true">↗</span></span>
+          <span>Смотреть проект</span>
         </a>
         <div>
           <p className={layout.eyebrow}>{item.type}</p>

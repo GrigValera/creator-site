@@ -19,7 +19,7 @@ export function Solutions({ onSelect }) {
         </details>
         <div className={styles.cardEstimate}>
           <a href="#estimate" className={layout.actionLink} onClick={() => onSelect('new', item.id)}>
-            Подобрать состав <span aria-hidden="true">↗</span><span className={layout.visuallyHidden}> — {item.title.toLowerCase()}</span>
+            Подобрать состав<span className={layout.visuallyHidden}> — {item.title.toLowerCase()}</span>
           </a>
         </div>
       </article>)}
