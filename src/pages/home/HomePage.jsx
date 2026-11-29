@@ -27,15 +27,15 @@ export function HomePage() {
       <Solutions onSelect={selectProject} />
       <Services onSelect={selectProject} />
       <Process />
-      <SplitSection id="estimate" label="Конфигуратор" title="Соберите свой проект"
-        description="Выберите задачу и подключения. Получите ориентир в рублях и перенесите расчёт в заявку.">
+      <SplitSection id="estimate" label="Конфигуратор" title="Подберите состав проекта"
+        description="Выберите формат и подключения. Состав проекта можно перенести в заявку; стоимость уточним после разговора.">
         <EstimateWizard selectedRoute={selection.id} selectedProject={selection.project}
           requestId={selection.sequence} onBrief={setBrief} />
       </SplitSection>
       <Portfolio />
       <Faq />
       <SplitSection id="contact" label="Обратная связь" title="Обсудим задачу"
-        description="Первичная консультация бесплатно. Опишите задачу своими словами — готовое ТЗ не требуется. Мы уточним детали и предложим следующий шаг. Если вы собрали расчёт, он приложится к заявке.">
+        description="Первичная консультация бесплатно. Опишите задачу своими словами — готовое ТЗ не требуется. Если вы выбрали состав проекта, он приложится к заявке.">
         <InquiryForm brief={brief} onRemoveBrief={() => setBrief(null)} />
       </SplitSection>
     </main>

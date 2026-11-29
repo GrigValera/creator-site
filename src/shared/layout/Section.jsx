@@ -11,7 +11,7 @@ export function SectionIntro({ titleId, label, title, children }) {
       <p className={styles.eyebrow}>{label}</p>
       <h2 className={styles.heading} id={titleId}>{title}</h2>
     </div>
-    <p>{children}</p>
+    {children && <p>{children}</p>}
   </div>
 }
 

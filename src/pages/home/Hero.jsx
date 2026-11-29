@@ -15,11 +15,11 @@ export function Hero() {
           <Action href="#contact" variant="secondary">Обсудить задачу</Action>
         </div>
         <p className={styles.consultation}>Первичная консультация бесплатно</p>
-        <a className={styles.proofLink} href="#work">Посмотреть работающие примеры <span aria-hidden="true">↗</span></a>
+        <a className={styles.proofLink} href="#work">Наши проекты <span aria-hidden="true">↗</span></a>
       </div>
       <a className={styles.showcase} href="#work-gestia" aria-label="Смотреть пример лендинга Гестия в портфолио">
         <span className={styles.showcaseTop}><span><i aria-hidden="true" /> <i aria-hidden="true" /> <i aria-hidden="true" /></span><span>CREATOR / В РАБОТЕ</span></span>
-        <img src={gestiaScreen} alt="Первый экран демонстрационного лендинга Гестия" width="1265" height="720" fetchPriority="high" />
+        <img src={gestiaScreen} alt="Первый экран проекта Гестия" width="1265" height="720" fetchPriority="high" />
         <span className={styles.showcaseBottom}><strong>Гестия</strong><span>Лендинг услуг <b aria-hidden="true">↗</b></span></span>
       </a>
     </section>

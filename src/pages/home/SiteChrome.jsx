@@ -1,12 +1,10 @@
 import { useRef, useState } from 'react'
 import { Action } from '../../shared/ui/Action'
-import { Icon } from '../../shared/ui/Icon'
 import layout from '../../shared/layout/Section.module.css'
 import styles from './SiteChrome.module.css'
 
-const navigation = [
-  ['tasks', 'Решения'], ['services', 'Услуги'], ['work', 'Работы'], ['contact', 'Контакты'],
-]
+const navigation = [['tasks', 'Решения'], ['services', 'Услуги'], ['work', 'Работы'], ['contact', 'Контакты']]
+const mobileMore = [['services', 'Услуги'], ['work', 'Работы'], ['process', 'Как работаем'], ['contact', 'Контакты']]
 
 function Brand({ animated = false }) {
   return <a href="#top" className={`${styles.brand} ${animated ? styles.brandAnimated : ''}`} aria-label="CREATOR, на главную">
@@ -21,20 +19,28 @@ function Brand({ animated = false }) {
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
   const menuButton = useRef(null)
-  return <header className={styles.header}>
+  return <>
+  <header className={styles.header}>
     <div className={layout.bound + ' ' + styles.bar}>
       <Brand animated />
       <button ref={menuButton} type="button" aria-expanded={open} aria-controls="main-nav" className={styles.menu}
         onClick={() => setOpen(current => !current)} aria-label={open ? 'Закрыть меню' : 'Открыть меню'}>
-        <Icon name="menu" size={24} />
+        <span className={styles.menuGlyph} data-open={open} aria-hidden="true"><i /><i /><i /></span>
       </button>
       <nav id="main-nav" aria-label="Основная навигация" className={styles.nav} data-open={open}
         onKeyDown={event => { if (event.key === 'Escape') { setOpen(false); menuButton.current?.focus() } }}>
-        {navigation.map(([id, title]) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{title}</a>)}
+        <span className={styles.desktopLinks}>{navigation.map(([id, title]) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{title}</a>)}</span>
+        <span className={styles.mobileLinks}>{mobileMore.map(([id, title]) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{title}</a>)}</span>
       </nav>
-      <Action className={styles.headerCta} href="#estimate" variant="outline">Рассчитать проект</Action>
+      <Action className={styles.headerCta} href="#estimate" variant="outline">Собрать проект</Action>
     </div>
   </header>
+    <nav className={styles.mobileDock} aria-label="Быстрые действия">
+      <a href="#tasks"><span>01</span>Решения</a>
+      <a href="#estimate"><span>02</span>Состав</a>
+      <a href="#contact"><span>03</span>Связаться</a>
+    </nav>
+  </>
 }
 
 export function SkipLink() {
@@ -43,6 +49,6 @@ export function SkipLink() {
 
 export function SiteFooter() {
   return <footer className={styles.footer}>
-    <div className={layout.bound}><Brand /><a href="https://github.com/GrigValera">GitHub</a></div>
+    <div className={layout.bound}><Brand /><span>Сайты и веб-приложения под вашу задачу</span></div>
   </footer>
 }

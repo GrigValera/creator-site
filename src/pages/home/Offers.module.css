@@ -14,26 +14,28 @@
   letter-spacing: .035em;
   text-transform: uppercase;
 }
-.icon { display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: .25rem; border-radius: .65rem; background: #e9edff; color: #3b49b0; }
-.card[data-solution='shop'] .icon { background: #e0f1eb; color: #216047; }
-.card[data-solution='services'] .icon { background: #f5e9de; color: #8a4c2b; }
+.index { color: #696cb5; font: 500 2.5rem Georgia, serif; line-height: 1; }
+.card[data-solution='shop'] .index { color: #279474; }
+.card[data-solution='services'] .index { color: #c36c45; }
+.details { width: 100%; padding-top: .6rem; border-top: 1px solid var(--line); }
+.details summary { display: flex; justify-content: space-between; gap: .5rem; font-weight: 750; list-style: none; }
+.details summary::-webkit-details-marker { display: none; }
+.details summary span { color: var(--purple); font-size: 1.3rem; line-height: 1; transition: transform .2s; }
+.details[open] summary span { transform: rotate(45deg); }
+.details p { margin-top: .65rem; font-size: .9rem; line-height: 1.5; }
 .features { align-self: stretch; display: grid; gap: .38rem; margin: .12rem 0 .45rem; padding: .72rem 0 0 1.05rem; border-top: 1px solid var(--line); color: #333c53; line-height: 1.45; }
+.details .features { border-top: 0; }
 .cardEstimate, .serviceCard a { margin-top: auto; }
 .cardEstimate { display: grid; justify-items: start; padding-top: .25rem; }
 .startingPrice { color: var(--ink); font-size: 1.16rem; font-weight: 750; }
 .estimateNote { color: var(--muted); font-size: .875rem; }
 .serviceGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
 .serviceCard { background: #f0f0f7; border-color: #e4e4ed; }
-.serviceCard svg { color: #414db0; }
+.serviceIndex { color: #666cb9; font: 500 1.5rem Georgia, serif; }
 .serviceCard h3 { font-size: 1.12rem; line-height: 1.25; }
 
 @media (max-width: 61rem) {
   .serviceGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (min-width: 47.001rem) and (max-width: 68.75rem) {
-  .three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .three > :last-child { grid-column: 1 / -1; }
 }
 
 @media (max-width: 47rem) {

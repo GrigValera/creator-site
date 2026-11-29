@@ -1,5 +1,4 @@
 import { Section, SectionIntro } from '../../shared/layout/Section'
-import { Icon } from '../../shared/ui/Icon'
 import styles from './TaskPaths.module.css'
 
 const tasks = [
@@ -27,13 +26,11 @@ const tasks = [
 
 export function TaskPaths({ onSelect }) {
   return <Section id="tasks" titleId="tasks-title">
-    <SectionIntro titleId="tasks-title" label="Решения" title="Что вы хотите решить?">
-      Если задача пока не ясна, <a className={styles.contact} href="#contact">расскажите о ней своими словами</a>.
-    </SectionIntro>
+    <SectionIntro titleId="tasks-title" label="Решения" title="Что вы хотите решить?" />
     <ul className={styles.grid}>
-      {tasks.map(({ title, description, href, icon, route, project }) => <li key={title}>
+      {tasks.map(({ title, description, href, route, project }, index) => <li key={title}>
         <a href={href} className={styles.path} onClick={route ? () => onSelect(route, project) : undefined}>
-          <span className={styles.icon}><Icon name={icon} /></span>
+          <span className={styles.number} aria-hidden="true">0{index + 1}</span>
           <span className={styles.copy}><strong>{title}</strong><span>{description}</span></span>
           <span className={styles.arrow} aria-hidden="true">↗</span>
         </a>

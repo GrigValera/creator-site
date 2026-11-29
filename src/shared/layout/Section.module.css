@@ -1,8 +1,8 @@
 .bound { width: min(100% - 3rem, 74rem); margin-inline: auto; }
 .section { padding-block: clamp(3.5rem, 7vw, 6.4rem); }
 .section + .section { padding-top: 0; }
-.sectionHead { display: grid; grid-template-columns: 1fr minmax(13rem, 24rem); align-items: end; gap: 1rem 2rem; margin-bottom: 1.75rem; }
-.eyebrow { color: #3948ac; font-weight: 800; font-size: .8rem; letter-spacing: .13em; text-transform: uppercase; }
+.sectionHead { display: flex; justify-content: space-between; align-items: end; gap: 1rem 2rem; margin-bottom: 1.75rem; }
+.eyebrow { color: #3948ac; font-weight: 800; font-size: .88rem; letter-spacing: .08em; text-transform: uppercase; }
 .heading { max-width: 16ch; font-size: clamp(2.1rem, 4.3vw, 3.85rem); line-height: 1.03; letter-spacing: -.07em; text-wrap: balance; }
 .sectionHead .heading, .band .heading { margin-top: .48rem; }
 .sectionHead > p { color: var(--muted); line-height: 1.6; }
@@ -15,6 +15,6 @@
 
 @media (max-width: 47rem) {
   .bound { width: min(100% - 2rem, 38rem); }
-  .split, .sectionHead { grid-template-columns: minmax(0, 1fr); }
+  .split { grid-template-columns: minmax(0, 1fr); }
   .sectionHead { margin-bottom: 1.25rem; }
 }

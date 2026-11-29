@@ -27,15 +27,7 @@
   transform: translateY(-3px);
 }
 
-.icon {
-  display: grid;
-  place-items: center;
-  width: 2.6rem;
-  height: 2.6rem;
-  border-radius: .6rem;
-  color: var(--purple);
-  background: #e9edff;
-}
+.number { color: #737ab9; font: 500 1.55rem Georgia, serif; line-height: 1; }
 
 .copy { display: grid; gap: .35rem; }
 .copy strong { font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.2; }

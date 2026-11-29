@@ -1,7 +1,5 @@
-import { formatEstimate } from './estimate.ts'
-
 export const stepLabels = {
-  goal: 'Цель', site: 'Сайт', project: 'Состав', extras: 'Опции', scope: 'Задача', result: 'Оценка',
+  goal: 'Цель', site: 'Сайт', project: 'Формат', extras: 'Опции', scope: 'Задача', result: 'Итог',
 }
 export const siteFields = [
   { name: 'address', label: 'Адрес сайта', hint: 'Например, example.ru', maxLength: 300 },
@@ -30,7 +28,7 @@ export function findInvalidSiteField(site) {
 }
 
 export function describeOption(item) {
-  return `${item.name} — ${item.price ? formatEstimate(item.price) : 'оценивается отдельно'}`
+  return item.name
 }
 
 export function createBrief({ route, result, site, scope, needsScope, projectTotal }) {
@@ -46,9 +44,7 @@ export function createBrief({ route, result, site, scope, needsScope, projectTot
     ...result.options.map(describeOption),
     ...(needsScope ? scopeFields.flatMap(({ name, label }) => scope[name]?.trim()
       ? [`${label} ${scope[name].trim()}`] : []) : []),
-    `Ориентир: ${projectTotal}`,
-    result.total ? 'Цена справочная. Стоимость уточняется после обсуждения задачи.' : '',
-    result.total && result.separate.length ? 'Позиции без указанной цены оцениваются отдельно.' : '',
+    `Стоимость: ${projectTotal}`,
   ].filter(Boolean).join('\n')
   return { content, project: result.project.name, range: projectTotal }
 }

@@ -20,15 +20,15 @@ export function EstimateWizard({ onBrief, ...selection }) {
     </ol>
     <div className={styles.panel}>
       <h3 ref={wizard.title} tabIndex={-1}>{heading}</h3>
-      {step === 'project' && <p className={styles.hint}>Цены справочные. Уточним стоимость после обсуждения задачи.</p>}
-      {step === 'extras' && <p className={styles.hint}>Выберите нужные дополнения или пропустите шаг. Цены справочные.</p>}
+      {step === 'project' && <p className={styles.hint}>Выберите формат. Стоимость уточним после обсуждения состава.</p>}
+      {step === 'extras' && <p className={styles.hint}>Выберите нужные дополнения или пропустите шаг.</p>}
       {step === 'scope' && <p className={styles.hint}>Ответьте на то, что уже известно. Это поможет оценить работы с индивидуальной стоимостью.</p>}
       {step === 'goal' && <EstimateChoices label={heading} name="goal" items={routes}
         isSelected={id => id === route.id} onSelect={wizard.chooseRoute} />}
       {step === 'project' && <EstimateChoices label={heading} name="project" items={route.projects}
-        isSelected={id => id === projectId} onSelect={wizard.chooseProject} showPrice />}
+        isSelected={id => id === projectId} onSelect={wizard.chooseProject} />}
       {step === 'extras' && <EstimateChoices label={heading} name="addons" items={options}
-        isSelected={id => extras.includes(id)} onSelect={wizard.updateExtra} showPrice allowMultiple />}
+        isSelected={id => extras.includes(id)} onSelect={wizard.updateExtra} allowMultiple />}
       {isDetails && <EstimateDetailsForm id={detailsForm} fields={step === 'site' ? siteFields : scopeFields}
         values={wizard.values} required={step === 'site'} invalidField={wizard.invalidSiteField}
         onChange={wizard.updateField} onSubmit={wizard.saveDetails} />}

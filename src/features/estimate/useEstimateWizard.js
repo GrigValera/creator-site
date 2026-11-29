@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { availableExtras, estimate, formatEstimate, routes } from './estimate'
+import { availableExtras, estimate, routes } from './estimate'
 import { createBrief, findInvalidSiteField } from './wizardModel'
 
 export function useEstimateWizard({ selectedRoute, selectedProject, requestId }) {
@@ -16,14 +16,14 @@ export function useEstimateWizard({ selectedRoute, selectedProject, requestId })
   const route = routes.find(item => item.id === routeId)
   const result = estimate(route, projectId, extras)
   const options = availableExtras(route, projectId)
-  const projectTotal = formatEstimate(result.total)
+  const projectTotal = 'Оценим после обсуждения'
   const isRedesign = routeId === 'redesign'
   const needsScope = Boolean(result.project && (!result.total || result.separate.some(item => !item.recurring)))
   const steps = ['goal', ...(isRedesign ? ['site'] : []), 'project', 'extras', ...(needsScope ? ['scope'] : []), 'result']
   const stepIndex = steps.indexOf(step)
   const heading = {
     goal: 'Что нужно сделать?', site: 'Расскажите о текущем сайте', project: route.projectLabel,
-    extras: 'Что ещё понадобится?', scope: 'Уточните задачу', result: 'Предварительная оценка',
+    extras: 'Что ещё понадобится?', scope: 'Уточните задачу', result: 'Состав проекта',
   }[step]
 
   useEffect(() => {

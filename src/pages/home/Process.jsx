@@ -9,9 +9,7 @@ const steps = [
 
 export function Process() {
   return <Section id="process" titleId="process-title" className={styles.process}>
-    <SectionIntro titleId="process-title" label="Как работаем" title="Понятный путь от задачи до запуска">
-      Начать можно с короткого описания. Подробное ТЗ для первого разговора не требуется.
-    </SectionIntro>
+    <SectionIntro titleId="process-title" label="Как работаем" title="Понятный путь от задачи до запуска" />
     <ol className={styles.steps}>
       {steps.map(step => <li key={step.number}>
         <span className={styles.number}>{step.number}</span>

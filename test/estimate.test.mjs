@@ -23,12 +23,12 @@ test('validates redesign fields and transfers them into the inquiry brief', () =
 
   const route = routes.find(item => item.id === 'redesign')
   const result = estimate(route, 'refresh', [])
-  const brief = createBrief({ route, result, site: existingSite, scope: {}, needsScope: false, projectTotal: formatEstimate(result.total) })
+  const brief = createBrief({ route, result, site: existingSite, scope: {}, needsScope: false, projectTotal: 'Оценим после обсуждения' })
 
   assert.match(brief.content, /Адрес сайта: example\.test/)
   assert.ok(brief.content.includes(existingSite.outcome))
   assert.equal(brief.project, 'Обновить дизайн')
-  assert.match(brief.content, /Ориентир: от 45\s000\s₽/)
+  assert.match(brief.content, /Стоимость: Оценим после обсуждения/)
 })
 
 test('keeps individually priced automation and includes only filled scope fields', () => {
