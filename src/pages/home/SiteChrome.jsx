@@ -6,12 +6,9 @@ import styles from './SiteChrome.module.css'
 const navigation = [['tasks', 'Решения'], ['services', 'Услуги'], ['work', 'Работы'], ['contact', 'Контакты']]
 const mobileMore = [['services', 'Услуги'], ['work', 'Работы'], ['process', 'Как работаем'], ['contact', 'Контакты']]
 
-function Brand({ animated = false }) {
-  return <a href="#top" className={`${styles.brand} ${animated ? styles.brandAnimated : ''}`} aria-label="CREATOR, на главную">
-    <svg className={styles.brandMark} viewBox="0 0 44 44" width="40" height="40" aria-hidden="true" focusable="false">
-      <path className={styles.bolt} d="M33 8H16a8 8 0 0 0-8 8v12a8 8 0 0 0 8 8h17M33 8v5M33 31v5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="8" cy="22" r="2.4" fill="currentColor" />
-    </svg><span>CREATOR</span>
+function Brand() {
+  return <a href="#top" className={styles.brand} aria-label="CREATOR, на главную">
+    <span>CREATOR<span className={styles.brandDot}>.</span></span>
   </a>
 }
 
@@ -21,7 +18,7 @@ export function SiteHeader() {
   return <>
   <header className={styles.header}>
     <div className={layout.bound + ' ' + styles.bar}>
-      <Brand animated />
+      <Brand />
       <button ref={menuButton} type="button" aria-expanded={open} aria-controls="main-nav" className={styles.menu}
         onClick={() => setOpen(current => !current)} aria-label={open ? 'Закрыть меню' : 'Открыть меню'}>
         <span className={styles.menuGlyph} data-open={open} aria-hidden="true"><i /><i /><i /></span>

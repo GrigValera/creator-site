@@ -2,70 +2,67 @@ import { Action } from '../../shared/ui/Action'
 import layout from '../../shared/layout/Section.module.css'
 import styles from './Hero.module.css'
 
-const entry = 'M92 397H196V294H304V191'
+const entrance = 'M95 260H190V195H325V120'
 const branches = [
-  { route: `${entry}H331V171H383V126H502V364H552`, line: 'M338 171H383V126H502V364H552', name: 'upper' },
-  { route: `${entry}H456V364H552`, line: 'M338 191H456V364H552', name: 'middle' },
-  { route: `${entry}H331V211H396V271H493V364H552`, line: 'M338 211H396V271H493V364H552', name: 'lower' },
+  { path: `${entrance}H350V75H490V260H555`, exit: 'M325 120H350V75H490V260H555' },
+  { path: `${entrance}H455V260H555`, exit: 'M325 120H455V260H555' },
+  { path: `${entrance}H350V165H415V220H505V260H555`, exit: 'M325 120H350V165H415V220H505V260H555' },
 ]
 
-function Gear({ x, y, size, className }) {
-  const teeth = Array.from({ length: 10 }, (_, i) => {
-    const a = i * Math.PI / 5
-    const r = size * .78
-    return <rect key={i} x={x + Math.cos(a) * r - size * .12} y={y + Math.sin(a) * r - size * .12}
-      width={size * .24} height={size * .24} rx="2" transform={`rotate(${i * 36} ${x + Math.cos(a) * r} ${y + Math.sin(a) * r})`} />
+function Gear({ x, y, radius, className }) {
+  const teeth = Array.from({ length: 8 }, (_, index) => {
+    const angle = index * Math.PI / 4
+    const px = x + Math.cos(angle) * radius
+    const py = y + Math.sin(angle) * radius
+    return <rect key={index} x={px - 2.2} y={py - 3.8} width="4.4" height="7.6" rx="1"
+      transform={`rotate(${index * 45 + 90} ${px} ${py})`} />
   })
   return <g className={className}>
-    {teeth}<circle cx={x} cy={y} r={size * .66} /><circle cx={x} cy={y} r={size * .23} />
+    {teeth}<circle cx={x} cy={y} r={radius - 2} /><circle cx={x} cy={y} r="3.5" />
   </g>
 }
 
 function RouteDiagram() {
   return <div className={styles.diagram} aria-hidden="true">
-    <span className={styles.diagramTop}>CREATOR / ОТ ЗАДАЧИ К ЗАПУСКУ</span>
-    <svg viewBox="0 0 650 570" className={styles.route} focusable="false">
-      <defs>
-        <pattern id="route-grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="currentColor" strokeWidth=".7" /></pattern>
-      </defs>
-      <rect width="650" height="570" fill="url(#route-grid)" className={styles.grid} />
-      <path d={entry} className={styles.basePath} />
-      {branches.map(branch => <path key={branch.name} d={branch.line} className={styles.branchPath} />)}
-      {branches.map((branch, i) => <path key={`${branch.name}-trail`} d={branch.route} pathLength="1000"
-        className={`${styles.trail} ${styles[`route${i}`]}`} />)}
+    <div className={styles.diagramHeader}><span>ОТ ЗАДАЧИ К ЗАПУСКУ</span><span>01 — 03</span></div>
+    <svg viewBox="0 0 650 390" className={styles.route} focusable="false">
+      <path d={entrance} className={styles.basePath} />
+      {branches.map((branch, index) => <path key={`branch-${index}`} d={branch.exit} className={styles.branchPath} />)}
+      {branches.map((branch, index) => <path key={`trail-${index}`} d={branch.path} pathLength="1000"
+        className={`${styles.trail} ${styles[`route${index}`]}`} />)}
+      <g className={styles.plane}>
+        <path d="M-13-7 14 0-13 7-6 0Z" /><path d="M-6 0 14 0" />
+      </g>
+
       <g className={styles.taskIcon}>
-        <circle cx="92" cy="397" r="39" className={styles.iconDisc} />
-        <path d="M78 385c0-10 6-17 16-17s16 6 16 15c0 8-6 11-12 15-4 3-5 5-5 9" className={styles.iconLine} />
-        <circle cx="93" cy="418" r="2.8" className={styles.iconFill} />
+        <rect x="58" y="223" width="74" height="74" rx="16" className={styles.iconTile} />
+        <path d="M83 250c0-8 5-13 13-13s13 5 13 12c0 7-5 10-11 14-4 3-5 5-5 8" className={styles.iconLine} />
+        <circle cx="93" cy="281" r="2.7" className={styles.iconDot} />
+        <g className={styles.taskAccent}><path d="M70 244h-5m49-13 4-4m-51 48-4 4" /></g>
       </g>
       <g className={styles.solutionIcon}>
-        <circle cx="304" cy="191" r="42" className={styles.iconDisc} />
-        <Gear x={291} y={201} size={15} className={styles.gearOne} />
-        <Gear x={316} y={179} size={12} className={styles.gearTwo} />
+        <rect x="288" y="83" width="74" height="74" rx="16" className={styles.iconTile} />
+        <Gear x={312} y={128} radius={14} className={styles.gearOne} />
+        <Gear x={338} y={107} radius={11} className={styles.gearTwo} />
       </g>
       <g className={styles.launchIcon}>
-        <circle cx="552" cy="364" r="41" className={styles.iconDisc} />
+        <rect x="518" y="223" width="74" height="74" rx="16" className={styles.iconTile} />
         <g className={styles.rocket}>
-          <path d="M552 334c-11 9-15 22-15 38l15-7 15 7c0-16-4-29-15-38Z" className={styles.iconLine} />
-          <circle cx="552" cy="350" r="4" className={styles.iconLine} />
-          <path d="M537 361l-8 10 9-2m29-8 8 10-9-2m-14-4v11" className={styles.iconLine} />
+          <path className={styles.rocketBody} d="M555 234c-9 8-13 19-13 32l13-6 13 6c0-13-4-24-13-32Z" />
+          <circle className={styles.rocketWindow} cx="555" cy="248" r="3.4" />
+          <path d="m542 256-7 12 8-3m25-9 7 12-8-3m-12-5v11" />
         </g>
         <g className={styles.flame}>
-          <path d="M552 373c-9 10-7 20 0 29 7-9 9-19 0-29Z" />
-          <path d="M540 383l-3 13m27-13 3 13" />
+          <path d="M555 273c-8 12-8 24 0 34 8-10 8-22 0-34Z" />
+          <path className={styles.flameCore} d="M555 285c-3 5-3 11 0 16 3-5 3-11 0-16Z" />
         </g>
       </g>
-      {branches.map((branch, i) => <g key={`${branch.name}-plane`} className={`${styles.plane} ${styles[`route${i}`]}`}
-        style={{ offsetPath: `path('${branch.route}')` }}>
-        <path d="M-15-8 15 0-15 8-8 0Z" /><path d="M-8 0 15 0" />
-      </g>)}
-      <g className={styles.stageText}>
-        <text x="48" y="485">01 / ЗАДАЧА</text><text x="48" y="513" className={styles.stageTitle}>Выяснить</text>
-        <text x="284" y="78">02 / РЕШЕНИЕ</text><text x="284" y="106" className={styles.stageTitle}>Собрать</text>
-        <text x="487" y="470">03 / ЗАПУСК</text><text x="487" y="498" className={styles.stageTitle}>Проверить</text>
-      </g>
     </svg>
-    <span className={styles.diagramBottom}>ОДИН ВХОД <span>→</span> НЕСКОЛЬКО ПУТЕЙ К РЕЗУЛЬТАТУ</span>
+    <ol className={styles.diagramLabels}>
+      <li><span>01 / ЗАДАЧА</span><strong>Выясняем цель</strong></li>
+      <li><span>02 / РЕШЕНИЕ</span><strong>Собираем продукт</strong></li>
+      <li><span>03 / ЗАПУСК</span><strong>Проверяем работу</strong></li>
+    </ol>
   </div>
 }
 
@@ -73,20 +70,20 @@ export function Hero() {
   return <div className={styles.heroBand}>
     <section className={`${layout.bound} ${styles.hero}`} aria-labelledby="headline">
       <div className={styles.copy}>
-        <p className={styles.eyebrow}>СТРАТЕГИЯ <span>—</span> ДИЗАЙН <span>—</span> РАЗРАБОТКА</p>
-        <h1 id="headline">Связываем задачу с <em>результатом.</em></h1>
-        <p className={styles.intro}>Подбираем формат, проектируем понятный путь клиента и доводим сайт или сервис до рабочего запуска.</p>
+        <p className={styles.eyebrow}>CREATOR / ЦИФРОВАЯ СТУДИЯ</p>
+        <h1 id="headline">Сайты и веб-приложения <em>под вашу задачу.</em></h1>
+        <p className={styles.intro}>Создаём лендинги, магазины и веб-приложения. Обновляем сайты и подключаем сервисы. Помогаем определить состав проекта до начала работ.</p>
         <div className={styles.actions}>
-          <Action href="#tasks">Найти решение</Action>
-          <a href="#contact" className={styles.textLink}>Обсудить задачу</a>
+          <Action href="#contact">Обсудить задачу</Action>
+          <a href="#tasks" className={styles.textLink}>Посмотреть решения</a>
         </div>
         <p className={styles.note}>Первичная консультация бесплатно</p>
       </div>
       <RouteDiagram />
       <ol className={styles.mobileSteps} aria-label="Путь от задачи к запуску">
-        <li><span>01 / ЗАДАЧА</span><strong>Выяснить</strong><p>Разбираем, что нужно бизнесу и клиенту.</p></li>
-        <li><span>02 / РЕШЕНИЕ</span><strong>Собрать</strong><p>Проектируем и создаём подходящий продукт.</p></li>
-        <li><span>03 / ЗАПУСК</span><strong>Проверить</strong><p>Доводим сценарии до рабочего результата.</p></li>
+        <li><span>01 / ЗАДАЧА</span><strong>Выясняем цель</strong><p>Разбираем, что нужно бизнесу и клиенту.</p></li>
+        <li><span>02 / РЕШЕНИЕ</span><strong>Собираем продукт</strong><p>Проектируем и создаём подходящий сайт или сервис.</p></li>
+        <li><span>03 / ЗАПУСК</span><strong>Проверяем работу</strong><p>Проверяем сценарии и доводим проект до запуска.</p></li>
       </ol>
     </section>
   </div>

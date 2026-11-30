@@ -67,6 +67,7 @@
 .header { background: #071b16f5; color: var(--on-dark); border-bottom: 1px solid #527765; }
 .bar { min-height: 5.4rem; }
 .brand { gap: .65rem; font-size: 1.3rem; letter-spacing: -.055em; }
+.brandDot { color: var(--signal); }
 .brandMark { color: var(--signal); }
 .brandAnimated .bolt { animation: none; }
 .brandAnimated:hover .bolt, .brandAnimated:focus-visible .bolt { animation: none; }
