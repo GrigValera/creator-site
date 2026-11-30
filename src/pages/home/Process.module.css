@@ -1,8 +1,14 @@
-.band { background: var(--color-surface-dark); color: var(--color-text-on-dark); }
+.band { background: var(--color-background-dark); color: var(--color-text-on-dark); }
 .process { padding-top: clamp(5rem, 8vw, 8rem); }
-.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-l); margin: 0; padding: 0; list-style: none; }
-.steps li { min-width: 0; min-height: 12rem; padding: var(--space-l) var(--space-l) var(--space-l) 0; border-top: var(--border-width) solid var(--color-border-on-dark); }
-.number { color: var(--color-secondary); font-family: var(--font-meta); font-size: var(--font-size-small); font-weight: var(--weight-bold); letter-spacing: .04em; }
-.steps h3 { margin-top: var(--space-l); font-size: clamp(1.4rem, 2vw, 1.8rem); line-height: var(--line-height-heading); letter-spacing: -.035em; }
-.steps p { margin-top: .75rem; max-width: 32ch; color: var(--on-dark-muted); line-height: 1.58; }
-@media (max-width: 47rem) { .steps { grid-template-columns: minmax(0, 1fr); gap: 0; } .steps li { min-height: 0; padding-block: 1.35rem 1.7rem; } .steps h3 { margin-top: .6rem; } }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; border-top: var(--border-width) solid var(--color-border-on-dark); list-style: none; }
+.steps li { min-width: 0; min-height: 17rem; padding: clamp(1.5rem, 2.5vw, 2.3rem) clamp(1.5rem, 2.5vw, 2.3rem) var(--space-l) 0; border-right: var(--border-width) solid var(--color-border-on-dark-muted); }
+.steps li + li { padding-left: clamp(1.5rem, 2.5vw, 2.3rem); }
+.steps li:last-child { border-right: 0; }
+.number { color: var(--color-primary); font: var(--weight-bold) clamp(2.8rem, 4.5vw, 4.5rem)/1 var(--font-display); letter-spacing: -.065em; }
+.steps h3 { margin-top: var(--space-2xl); font-size: clamp(1.5rem, 2vw, 2rem); line-height: 1.12; letter-spacing: -.04em; }
+.steps p { margin-top: var(--space-s); max-width: 34ch; color: var(--color-text-on-dark-muted); font-size: 1.03rem; line-height: 1.55; }
+@media (max-width: 47rem) {
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .steps li, .steps li + li { min-height: 0; padding: var(--space-l) 0; border-right: 0; border-bottom: var(--border-width) solid var(--color-border-on-dark-muted); }
+  .steps h3 { margin-top: var(--space-l); }
+}
