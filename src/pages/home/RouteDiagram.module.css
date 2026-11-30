@@ -13,7 +13,7 @@
 .entryTrail { stroke: var(--color-primary); filter: drop-shadow(0 0 4px #ffb99288); animation: entryTrace 10s linear infinite; }
 .exitTrail { stroke: var(--color-secondary); filter: drop-shadow(0 0 4px #90edbb88); animation: exitTrace 10s linear infinite; }
 .plane { offset-distance: 0%; offset-rotate: auto; opacity: 0; filter: drop-shadow(0 0 7px #ffb99299); animation: flight 10s linear infinite; }
-.planeImage { transform: rotate(43deg); }
+.planeImage { transform: none; }
 .stageHalo { fill: #85e6b00d; stroke: #9ad9ad52; stroke-width: 1.2; }
 .stageDisc { fill: #0b281f; stroke: #9cdbb3; stroke-width: 2.4; }
 .coin { transform-box: fill-box; transform-origin: center; }
