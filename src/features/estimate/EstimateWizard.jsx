@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import { Action } from '../../shared/ui/Action'
 import { routes } from './estimate'
 import { EstimateChoices } from './EstimateChoices'
 import { EstimateDetailsForm } from './EstimateDetailsForm'
@@ -34,15 +35,15 @@ export function EstimateWizard({ onBrief, ...selection }) {
         onChange={wizard.updateField} onSubmit={wizard.saveDetails} />}
       {step === 'result' && <EstimateSummary result={wizard.result} projectTotal={wizard.projectTotal} />}
       <div className={styles.actions}>
-        {stepIndex > 0 && <button type="button" className={styles.back} onClick={() => wizard.goTo(steps[stepIndex - 1])}>Назад</button>}
-        {isDetails && <button type="submit" form={detailsForm} className={styles.next}>
+        {stepIndex > 0 && <Action type="button" variant="ghost" onClick={() => wizard.goTo(steps[stepIndex - 1])}>Назад</Action>}
+        {isDetails && <Action type="submit" form={detailsForm} variant="secondary">
           {step === 'scope' ? 'Показать оценку' : 'Далее'}
-        </button>}
-        {step === 'result' && <a className={styles.next} href="#contact" onClick={() => onBrief(wizard.getBrief())}>Подготовить заявку</a>}
-        {!isDetails && step !== 'result' && <button type="button" className={styles.next}
+        </Action>}
+        {step === 'result' && <Action href="#contact" variant="secondary" onClick={() => onBrief(wizard.getBrief())}>Подготовить заявку</Action>}
+        {!isDetails && step !== 'result' && <Action type="button" variant="secondary"
           disabled={step === 'project' && !projectId} onClick={() => wizard.goTo(nextStep)}>
           {step === 'extras' && !wizard.needsScope ? 'Показать оценку' : 'Далее'}
-        </button>}
+        </Action>}
       </div>
     </div>
   </div>

@@ -1,8 +1,8 @@
-.band { background: #0b251c; color: var(--on-dark); }
+.band { background: var(--color-surface-dark); color: var(--color-text-on-dark); }
 .process { padding-top: clamp(5rem, 8vw, 8rem); }
-.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin: 0; padding: 0; list-style: none; }
-.steps li { min-width: 0; min-height: 13rem; padding: 1.45rem 1.5rem 1.5rem 0; border-top: 1px solid #6d9b7d; }
-.number { color: var(--signal); font-size: 1.65rem; font-weight: 700; letter-spacing: -.06em; }
-.steps h3 { margin-top: 1.4rem; font-size: clamp(1.4rem, 2vw, 1.8rem); line-height: 1.16; letter-spacing: -.045em; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-l); margin: 0; padding: 0; list-style: none; }
+.steps li { min-width: 0; min-height: 12rem; padding: var(--space-l) var(--space-l) var(--space-l) 0; border-top: var(--border-width) solid var(--color-border-on-dark); }
+.number { color: var(--color-secondary); font-family: var(--font-meta); font-size: var(--font-size-small); font-weight: var(--weight-bold); letter-spacing: .04em; }
+.steps h3 { margin-top: var(--space-l); font-size: clamp(1.4rem, 2vw, 1.8rem); line-height: var(--line-height-heading); letter-spacing: -.035em; }
 .steps p { margin-top: .75rem; max-width: 32ch; color: var(--on-dark-muted); line-height: 1.58; }
 @media (max-width: 47rem) { .steps { grid-template-columns: minmax(0, 1fr); gap: 0; } .steps li { min-height: 0; padding-block: 1.35rem 1.7rem; } .steps h3 { margin-top: .6rem; } }

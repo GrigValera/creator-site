@@ -41,6 +41,8 @@
   --color-surface-muted: #f2f4eb;
   --color-surface-dark: #0b251d;
   --color-surface-dark-raised: #183c2f;
+  --color-surface-dark-hover: #22503a;
+  --color-surface-selected: #e6f6e9;
   --color-text-primary: #10271f;
   --color-text-muted: #4c6256;
   --color-text-on-dark: #f1f7ec;
@@ -48,6 +50,7 @@
   --color-border: #cbd9cb;
   --color-border-strong: #8bb89b;
   --color-border-on-dark: #6d9b7d;
+  --color-border-on-dark-muted: #486d58;
   --color-danger: #9b2846;
   --color-danger-hover: #7b1935;
   --color-danger-surface: #fcecf0;

@@ -2,6 +2,12 @@ import { createRoot } from 'react-dom/client'
 import { Action } from '../shared/ui/Action'
 import { Icon } from '../shared/ui/Icon'
 import { TextField } from '../shared/ui/TextField'
+import questionIdle from '../assets/hero/question-idle.svg'
+import questionActive from '../assets/hero/question-active.svg'
+import gearIdle from '../assets/hero/gear-idle.svg'
+import gearActive from '../assets/hero/gear-active.svg'
+import rocketIdle from '../assets/hero/rocket-idle.svg'
+import rocketActive from '../assets/hero/rocket-active.svg'
 import '../styles/global.css'
 import styles from './styleguide.module.css'
 
@@ -13,6 +19,11 @@ const colors = [
   ['Граница', '--color-border'], ['Ошибка', '--color-danger'], ['Успех', '--color-success'],
 ]
 const icons = ['menu', 'close', 'plus', 'check']
+const stageSigns = [
+  ['Задача', questionIdle, questionActive],
+  ['Решение', gearIdle, gearActive],
+  ['Запуск', rocketIdle, rocketActive],
+]
 const type = [
   ['h1', 'Главный заголовок', '--font-size-h1'], ['h2', 'Заголовок раздела', '--font-size-h2'],
   ['h3', 'Заголовок карточки', '--font-size-h3'], ['h4', 'Подзаголовок', '--font-size-h4'],
@@ -85,6 +96,11 @@ function Styleguide() {
     <section>
       <Title number="07" title="Движение" description="150 мс — отклик на наведение и фокус, 300 мс — переход состояния. Маршрут на первом экране работает только на широком экране." />
       <div className={styles.motion}><span /><p>Движение направлено к результату. При prefers-reduced-motion переходы отключаются; на узком экране показываются три статичных шага.</p></div>
+    </section>
+    <section>
+      <Title number="08" title="Знаки маршрута" description="Спокойная и активная грани показаны рядом без движения и свечения. На главной две сцепленные шестерёнки собираются из одного элемента набора." />
+      <div className={styles.stageSigns}>{stageSigns.map(([name, idle, active]) => <article key={name}><h3>{name}</h3><div><span><img src={idle} alt={`${name}: спокойная грань`} /><small>Ожидание</small></span><span><img src={active} alt={`${name}: активная грань`} /><small>Прибытие</small></span></div></article>)}</div>
+      <p className={styles.usage}>Знак запуска показывает площадку в ожидании и ракету после прибытия. Это предметный вариант для ревью, а не утверждённый фирменный знак.</p>
     </section>
     <footer className={styles.footer}>Источник переменных — <code>src/styles/tokens.css</code>. Правила и инвентарь прототипа хранятся в локальной документации проекта.</footer>
   </main>

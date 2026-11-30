@@ -1,6 +1,6 @@
 .options { margin-top: 19px; display: grid; gap: 8px; }
 .choice { display: flex; align-items: center; gap: 12px; min-height: 51px; padding: 10px 12px; background: var(--paper); border: 1px solid var(--line); cursor: pointer; }
-.choice:has(input:checked) { border-color: var(--signal-strong); background: #F0F8D7; }
+.choice:has(input:checked) { border-color: var(--color-success); background: var(--color-surface-selected); }
 .choice input { margin: 0; width: 17px; height: 17px; flex: none; accent-color: var(--signal-strong); }
 .choice strong { font-size: .96rem; font-weight: 650; }
 .choice small { display: block; color: var(--muted); margin-top: 2px; font-size: .83rem; }

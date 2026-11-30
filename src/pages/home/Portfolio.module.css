@@ -1,4 +1,4 @@
-.pending { display: grid; grid-template-columns: minmax(0, .32fr) minmax(0, 1fr); gap: 1.5rem 4rem; align-items: start; min-height: 18rem; padding: clamp(2rem, 4vw, 3.5rem); border-left: .35rem solid var(--signal); background: var(--deep-panel); color: var(--on-dark); }
+.pending { display: grid; grid-template-columns: minmax(0, .32fr) minmax(0, 1fr); gap: var(--space-l) var(--space-3xl); align-items: start; min-height: 18rem; padding: clamp(2rem, 4vw, 3.5rem); border-left: .35rem solid var(--color-secondary); background: var(--color-surface-dark-raised); color: var(--color-text-on-dark); }
 .index, .end { color: var(--signal); font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .pending p { grid-column: 2; max-width: 38ch; margin: 0; font-size: clamp(1.4rem, 2.3vw, 2.25rem); line-height: 1.3; letter-spacing: -.035em; }
 .end { grid-column: 2; align-self: end; margin-top: 1.5rem; }

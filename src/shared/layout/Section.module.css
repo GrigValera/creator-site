@@ -2,12 +2,12 @@
 .section { padding-block: clamp(5rem, 8vw, 8rem); }
 .section + .section { padding-top: clamp(5rem, 8vw, 8rem); }
 .sectionHead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .44fr); align-items: end; gap: 1.5rem 4rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
-.eyebrow { color: var(--signal-strong); font-size: .78rem; font-weight: 700; letter-spacing: .095em; text-transform: uppercase; }
+.eyebrow { color: var(--color-success); font-family: var(--font-meta); font-size: var(--font-size-caption); font-weight: var(--weight-bold); letter-spacing: .085em; text-transform: uppercase; }
 .onDark { color: var(--signal); }
-.heading { max-width: 22ch; font-family: 'Unbounded', 'IBM Plex Sans', sans-serif; font-size: clamp(2.15rem, 3.55vw, 3.55rem); font-weight: 700; line-height: 1.16; letter-spacing: -.065em; text-wrap: balance; }
+.heading { max-width: 22ch; font-family: var(--font-display); font-size: var(--font-size-h2); font-weight: var(--weight-bold); line-height: var(--line-height-heading); letter-spacing: -.06em; text-wrap: balance; }
 .sectionHead .heading, .band .heading { margin-top: 1rem; }
-.sectionHead > p { max-width: 35ch; color: var(--muted); font-size: 1.08rem; line-height: 1.55; }
-.band { background: var(--deep); color: var(--on-dark); padding-block: clamp(5rem, 8vw, 8rem); }
+.sectionHead > p { max-width: 35ch; color: var(--color-text-muted); font-size: 1.08rem; line-height: var(--line-height-body); }
+.band { background: var(--color-background-dark); color: var(--color-text-on-dark); padding-block: clamp(5rem, 8vw, 8rem); }
 .band :focus-visible { outline-color: var(--signal); }
 .split { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
 .band .eyebrow { color: var(--signal); }
