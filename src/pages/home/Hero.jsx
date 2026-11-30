@@ -1,4 +1,5 @@
 import { RouteDiagram } from './RouteDiagram'
+import { Action } from '../../shared/ui/Action'
 import layout from '../../shared/layout/Section.module.css'
 import styles from './Hero.module.css'
 
@@ -14,7 +15,7 @@ export function Hero() {
         <h1 id="headline">Связываем задачу с <span>результатом.</span></h1>
         <p className={styles.intro}>Создаём сайты и веб-приложения, обновляем существующие проекты и соединяем сервисы. От первого разговора до работающего запуска.</p>
         <div className={styles.actions}>
-          <a className={styles.primaryAction} href="#tasks">Найти решение</a>
+          <Action href="#tasks">Найти решение</Action>
           <a className={styles.textLink} href="#contact">Обсудить задачу</a>
         </div>
         <p className={styles.note}>Первая консультация бесплатна. Готовое ТЗ не требуется.</p>

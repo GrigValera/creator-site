@@ -1,14 +1,9 @@
 .form { display: grid; gap: .65rem; padding: clamp(1rem, 3vw, 1.6rem); background: var(--paper); color: var(--ink); }
 .form label { font-weight: 700; }
-.form input, .form textarea { width: 100%; min-width: 0; min-height: 2.75rem; padding: .65rem .7rem; background: var(--white); color: var(--ink); border: 1px solid #718880; }
-.form textarea { resize: vertical; }
-.form .primary { justify-self: start; background: var(--signal); color: var(--ink); }
-.form .primary:hover { background: #b5f7d0; }
-.form .primary:disabled { cursor: wait; opacity: .7; }
+.form .primary { justify-self: start; }
 .formStatus { color: #36582d; line-height: 1.45; }
 .formStatus:empty { display: none; }
-.formError { color: #9b2846; }
-.form [aria-invalid='true'] { border-color: #9b2846; }
+.formError { color: var(--color-danger); }
 .remove { min-height: 2.75rem; padding: 0; border: 0; background: transparent; color: var(--ink); text-decoration: underline; text-decoration-color: var(--signal-strong); text-underline-offset: .2em; }
 .attached { border: 1px solid var(--line); background: var(--paper); padding: .65rem .75rem; }
 .attached summary { font-weight: 700; }

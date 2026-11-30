@@ -1,0 +1,6 @@
+.field { display: block; width: 100%; min-width: 0; min-height: 2.75rem; padding: var(--space-s) var(--space-m); background: var(--color-surface); color: var(--color-text-primary); border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-s); line-height: var(--line-height-body); transition: border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out); }
+.field:hover { border-color: var(--color-success); }
+.field:focus-visible { border-color: var(--color-focus); box-shadow: 0 0 0 var(--space-2xs) var(--color-success-surface); }
+.field[aria-invalid='true'] { border-color: var(--color-danger); background: var(--color-danger-surface); }
+.field:disabled { background: var(--color-surface-muted); color: var(--color-text-muted); cursor: not-allowed; }
+textarea.field { resize: vertical; }

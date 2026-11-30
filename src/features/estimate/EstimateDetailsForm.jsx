@@ -1,3 +1,4 @@
+import { TextField } from '../../shared/ui/TextField'
 import styles from './EstimateDetailsForm.module.css'
 
 export function EstimateDetailsForm({ id, fields, values, required, invalidField, onChange, onSubmit }) {
@@ -6,11 +7,10 @@ export function EstimateDetailsForm({ id, fields, values, required, invalidField
       const fieldId = id + '-' + name
       const isAddress = name === 'address'
       const invalid = name === invalidField
-      const Control = isAddress ? 'input' : 'textarea'
       return <div key={name}>
         <label htmlFor={fieldId}>{label}</label>
-        <Control id={fieldId} name={name} value={values[name] ?? ''} placeholder={hint} maxLength={maxLength}
-          required={required} aria-invalid={invalid || undefined} aria-describedby={invalid ? fieldId + '-error' : undefined}
+        <TextField as={isAddress ? 'input' : 'textarea'} id={fieldId} name={name} value={values[name] ?? ''} placeholder={hint} maxLength={maxLength}
+          required={required} invalid={invalid} aria-describedby={invalid ? fieldId + '-error' : undefined}
           {...(isAddress ? { inputMode: 'url', autoComplete: 'url' } : { rows: 2 })}
           onChange={event => onChange(name, event.target.value)} />
         {invalid && <p id={fieldId + '-error'} className={styles.siteError} role="alert">
