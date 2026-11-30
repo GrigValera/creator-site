@@ -1,0 +1,89 @@
+:root {
+  /* Anchors: IBM Plex Sans, peach action, deep green canvas, 8px rhythm. */
+  --font-body: 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif;
+  --font-display: 'Unbounded', 'IBM Plex Sans', sans-serif;
+  --font-meta: 'IBM Plex Mono', Consolas, monospace;
+  --font-size-h1: clamp(2.75rem, 4.35vw, 4.9rem);
+  --font-size-h2: clamp(2.15rem, 3.55vw, 3.55rem);
+  --font-size-h3: clamp(1.55rem, 1.9vw, 2.05rem);
+  --font-size-h4: 1.25rem;
+  --font-size-body: 1rem;
+  --font-size-small: .875rem;
+  --font-size-caption: .75rem;
+  --line-height-heading: 1.16;
+  --line-height-body: 1.55;
+  --line-height-caption: 1.4;
+  --weight-regular: 400;
+  --weight-medium: 600;
+  --weight-bold: 700;
+
+  --space-2xs: .25rem;
+  --space-xs: .5rem;
+  --space-s: .75rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
+
+  --color-primary: #ffb996;
+  --color-primary-hover: #ffd2b8;
+  --color-primary-active: #e78e73;
+  --color-primary-disabled: #d4bcb0;
+  --color-secondary: #90edbb;
+  --color-secondary-hover: #b5f7d0;
+  --color-secondary-active: #65ca94;
+  --color-secondary-disabled: #9cb9a8;
+  --color-background: #f0f5ed;
+  --color-background-dark: #071815;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f2f4eb;
+  --color-surface-dark: #0b251d;
+  --color-surface-dark-raised: #183c2f;
+  --color-text-primary: #10271f;
+  --color-text-muted: #4c6256;
+  --color-text-on-dark: #f1f7ec;
+  --color-text-on-dark-muted: #c7dacc;
+  --color-border: #cbd9cb;
+  --color-border-strong: #8bb89b;
+  --color-border-on-dark: #6d9b7d;
+  --color-danger: #9b2846;
+  --color-danger-hover: #7b1935;
+  --color-danger-surface: #fcecf0;
+  --color-success: #216747;
+  --color-success-hover: #174d35;
+  --color-success-surface: #e6f6e9;
+  --color-focus: #216747;
+  --color-focus-on-dark: #ffb996;
+
+  --radius-none: 0;
+  --radius-s: .25rem;
+  --radius-m: .5rem;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --shadow-raised: 0 1.2rem 2.5rem rgb(12 56 32 / 7%);
+  --shadow-overlay: 0 1rem 2rem rgb(7 24 21 / 44%);
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-in-out: cubic-bezier(.42, 0, .58, 1);
+
+  /* Compatibility names during the staged migration. */
+  --ink: var(--color-text-primary);
+  --muted: var(--color-text-muted);
+  --paper: var(--color-surface-muted);
+  --white: var(--color-surface);
+  --line: var(--color-border);
+  --signal: var(--color-secondary);
+  --signal-strong: var(--color-success);
+  --dark: var(--color-surface-dark);
+  --purple: var(--color-surface-dark);
+  --accent: var(--color-secondary);
+  --deep: var(--color-background-dark);
+  --deep-panel: var(--color-surface-dark-raised);
+  --on-dark: var(--color-text-on-dark);
+  --on-dark-muted: var(--color-text-on-dark-muted);
+  --route: var(--color-primary);
+  --warm: var(--color-primary);
+}

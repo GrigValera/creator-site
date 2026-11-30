@@ -10,6 +10,7 @@
     "preview": "vite preview --configLoader native",
     "check": "tsc --noEmit",
     "test": "node --test",
+    "design:inventory": "node scripts/design-inventory.mjs",
     "prepackage:alwaysdata": "npm run build",
     "package:alwaysdata": "node scripts/package-alwaysdata.mjs"
   },
