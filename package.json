@@ -11,6 +11,7 @@
     "check": "tsc --noEmit",
     "test": "node --test",
     "design:inventory": "node scripts/design-inventory.mjs",
+    "design:check": "node scripts/check-design-tokens.mjs",
     "prepackage:alwaysdata": "npm run build",
     "package:alwaysdata": "node scripts/package-alwaysdata.mjs"
   },
