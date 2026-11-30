@@ -62,3 +62,26 @@
   .footer { padding-bottom: 6rem; }
   .footer > div { align-items: flex-start; flex-direction: column; }
 }
+
+/* Direction 02: a quiet frame around the content. */
+.header { background: #071b16f5; color: var(--on-dark); border-bottom: 1px solid #527765; }
+.bar { min-height: 5.4rem; }
+.brand { gap: .65rem; font-size: 1.3rem; letter-spacing: -.055em; }
+.brandMark { color: var(--signal); }
+.brandAnimated .bolt { animation: none; }
+.brandAnimated:hover .bolt, .brandAnimated:focus-visible .bolt { animation: none; }
+.nav a { font-size: .96rem; }
+.nav a:hover { color: var(--signal); }
+.desktopLinks a::after { background: var(--signal); }
+.headerCta { border-color: var(--signal) !important; color: var(--on-dark) !important; }
+.headerCta:hover { color: var(--deep) !important; }
+.footer { background: var(--deep); color: var(--on-dark); border-top: 1px solid #527765; }
+.footer span { color: var(--on-dark-muted); }
+.skip:focus { background: var(--signal); color: var(--deep); }
+@media (max-width: 47rem) {
+  .bar { min-height: 4.5rem; }
+  .menu { border-color: #8daf9c; color: var(--on-dark); }
+  .nav { background: #123226; }
+  .mobileDock { background: #071b16f7; border-color: #4c705c; }
+  .mobileDock a { border-radius: 2px; }
+}

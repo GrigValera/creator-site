@@ -1,8 +1,8 @@
-.action { border: 1px solid transparent; display: inline-flex; align-items: center; justify-content: center; min-height: 3.1rem; padding: .78rem 1.1rem; text-decoration: none; font-weight: 700; line-height: 1.2; transition: background .2s, border-color .2s, color .2s, transform .2s; }
+.action { display: inline-flex; align-items: center; justify-content: center; min-height: 3.45rem; padding: .85rem 1.35rem; border: 1px solid transparent; border-radius: 3px; font-weight: 700; line-height: 1.2; text-decoration: none; transition: background .22s, border-color .22s, color .22s, transform .22s; }
 .action:hover { transform: translateY(-2px); }
-.primary { background: var(--signal); color: var(--ink); }
-.primary:hover { background: #E6FF91; }
-.secondary { border-color: #A7B3C3; color: #fff; }
-.secondary:hover { background: #29423E; border-color: #fff; }
-.outline { border-color: var(--line); color: var(--ink); }
-.outline:hover { background: #E8F1D0; }
+.primary { background: var(--signal); color: var(--deep); }
+.primary:hover { background: #baffd4; }
+.secondary { border-color: #99b5a4; color: var(--on-dark); }
+.secondary:hover { background: #204834; border-color: var(--on-dark); }
+.outline { border-color: var(--signal); color: var(--on-dark); }
+.outline:hover { background: var(--signal); color: var(--deep); }

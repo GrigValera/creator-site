@@ -8,8 +8,9 @@ const mobileMore = [['services', 'Услуги'], ['work', 'Работы'], ['pr
 
 function Brand({ animated = false }) {
   return <a href="#top" className={`${styles.brand} ${animated ? styles.brandAnimated : ''}`} aria-label="CREATOR, на главную">
-    <svg className={styles.brandMark} viewBox="0 0 40 40" width="36" height="36" aria-hidden="true" focusable="false">
-      <path className={styles.bolt} d="M23 1 5 23h12l-2 16 20-25H22z" fill="currentColor" />
+    <svg className={styles.brandMark} viewBox="0 0 44 44" width="40" height="40" aria-hidden="true" focusable="false">
+      <path className={styles.bolt} d="M33 8H16a8 8 0 0 0-8 8v12a8 8 0 0 0 8 8h17M33 8v5M33 31v5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="8" cy="22" r="2.4" fill="currentColor" />
     </svg><span>CREATOR</span>
   </a>
 }
