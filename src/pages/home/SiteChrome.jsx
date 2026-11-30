@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { Action } from '../../shared/ui/Action'
+import { Icon } from '../../shared/ui/Icon'
 import brandMark from '../../assets/hero/brand-route.svg'
 import layout from '../../shared/layout/Section.module.css'
 import styles from './SiteChrome.module.css'
@@ -23,7 +24,7 @@ export function SiteHeader() {
       <Brand />
       <button ref={menuButton} type="button" aria-expanded={open} aria-controls="main-nav" className={styles.menu}
         onClick={() => setOpen(current => !current)} aria-label={open ? 'Закрыть меню' : 'Открыть меню'}>
-        <span className={styles.menuGlyph} data-open={open} aria-hidden="true"><i /><i /><i /></span>
+        <Icon name={open ? 'close' : 'menu'} size={24} />
       </button>
       <nav id="main-nav" aria-label="Основная навигация" className={styles.nav} data-open={open}
         onKeyDown={event => { if (event.key === 'Escape') { setOpen(false); menuButton.current?.focus() } }}>

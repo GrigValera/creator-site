@@ -17,6 +17,6 @@ function Choice({ type = 'radio', name, item, showPrice, checked, onChange }) {
       {item.detail && <small>{item.detail}</small>}
       {showPrice && <small>{item.price ? formatEstimate(item.price) : 'По задаче'}</small>}
     </span>
-    {checked && <span className={styles.tick}><Icon name="tick" size={18} /></span>}
+    {checked && <span className={styles.tick}><Icon name="check" size={18} /></span>}
   </label>
 }

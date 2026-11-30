@@ -3,8 +3,8 @@
 .faq details:first-child { border-top: 1px solid var(--line); }
 .faq summary { display: flex; align-items: center; justify-content: space-between; gap: .7rem; padding: .92rem 0; font-weight: 720; list-style: none; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary svg { flex: none; color: var(--signal-strong); transition: transform .2s; }
-.faq details[open] svg { transform: rotate(45deg); }
+.faq summary > span { flex: none; color: var(--signal-strong); transition: transform var(--duration-fast) var(--ease-out); }
+.faq details[open] summary > span { transform: rotate(45deg); }
 .faq details p {
   padding-bottom: .92rem;
   color: var(--muted);
