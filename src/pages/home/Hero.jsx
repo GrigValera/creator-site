@@ -35,9 +35,8 @@ function RouteDiagram() {
         className={`${styles.trail} ${styles[`route${i}`]}`} />)}
       <g className={styles.taskIcon}>
         <circle cx="92" cy="397" r="39" className={styles.iconDisc} />
-        <path d="M76 386c0-12 8-20 19-20 11 0 19 7 19 17 0 10-8 13-15 18-4 3-5 5-5 10" className={styles.iconLine} />
-        <circle cx="94" cy="422" r="2.5" className={styles.iconFill} />
-        <path d="M69 370l-7-7m57 6 7-7" className={styles.iconLine} />
+        <path d="M78 385c0-10 6-17 16-17s16 6 16 15c0 8-6 11-12 15-4 3-5 5-5 9" className={styles.iconLine} />
+        <circle cx="93" cy="418" r="2.8" className={styles.iconFill} />
       </g>
       <g className={styles.solutionIcon}>
         <circle cx="304" cy="191" r="42" className={styles.iconDisc} />

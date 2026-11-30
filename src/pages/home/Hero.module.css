@@ -20,9 +20,9 @@
 .basePath { stroke: #8df0ba83; stroke-width: 2; }
 .branchPath { stroke: #8df0ba72; stroke-width: 2; stroke-dasharray: 3 10; }
 .trail { stroke: var(--route); stroke-width: 5; filter: drop-shadow(0 0 7px #ffb58a80); stroke-dasharray: 0 1000; opacity: 0; animation: trace 30s linear infinite; }
-.route0 { --junction: 44.4%; --junction-dash: 444; }
-.route1 { --junction: 50.3%; --junction-dash: 503; animation-delay: -10s; }
-.route2 { --junction: 50.3%; --junction-dash: 503; animation-delay: -20s; }
+.route0 { --junction: 43.1%; --junction-dash: 431; }
+.route1 { --junction: 49.8%; --junction-dash: 498; animation-delay: -10s; }
+.route2 { --junction: 49.8%; --junction-dash: 498; animation-delay: -20s; }
 .iconDisc { fill: #09291e; stroke: var(--signal); stroke-width: 2; }
 .iconLine { fill: none; stroke: var(--on-dark); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
 .iconFill { fill: var(--on-dark); }

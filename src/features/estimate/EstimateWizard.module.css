@@ -9,8 +9,8 @@
 .actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; margin-top: 20px; }
 .next, .back { display: inline-flex; align-items: center; justify-content: center; min-height: 45px; border: 1px solid transparent; padding: 8px 18px; text-decoration: none; font-weight: 700; }
 .next { color: var(--ink); background: var(--signal); }
-.next:hover:not(:disabled) { background: #E6FF91; }
-.next:disabled { background: #E7EAF0; color: var(--muted); cursor: default; }
+.next:hover:not(:disabled) { background: #b5f7d0; }
+.next:disabled { background: var(--paper); color: var(--muted); cursor: default; }
 .back { background: white; border-color: var(--line); color: var(--ink); }
 .result { display: grid; gap: 10px; margin-top: 14px; color: var(--muted); }
 .result ul { padding-left: 21px; margin: 0; color: var(--ink); }
