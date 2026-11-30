@@ -4,7 +4,7 @@
 .sectionHead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .44fr); align-items: end; gap: 1.5rem 4rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
 .eyebrow { color: var(--color-success); font-family: var(--font-meta); font-size: var(--font-size-caption); font-weight: var(--weight-bold); letter-spacing: .085em; text-transform: uppercase; }
 .onDark { color: var(--signal); }
-.heading { max-width: 22ch; font-family: var(--font-display); font-size: var(--font-size-h2); font-weight: var(--weight-bold); line-height: var(--line-height-heading); letter-spacing: -.06em; text-wrap: balance; }
+.heading { max-width: 22ch; font-family: var(--font-display); font-size: var(--font-size-h2); font-weight: var(--weight-bold); line-height: 1.04; letter-spacing: -.05em; text-wrap: balance; }
 .sectionHead .heading, .band .heading { margin-top: 1rem; }
 .sectionHead > p { max-width: 35ch; color: var(--color-text-muted); font-size: 1.08rem; line-height: var(--line-height-body); }
 .band { background: var(--color-background-dark); color: var(--color-text-on-dark); padding-block: clamp(5rem, 8vw, 8rem); }

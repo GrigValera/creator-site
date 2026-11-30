@@ -1,11 +1,11 @@
 :root {
   /* Anchors: IBM Plex Sans, peach action, deep green canvas, 8px rhythm. */
   --font-body: 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif;
-  --font-display: 'Unbounded', 'IBM Plex Sans', sans-serif;
+  --font-display: 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif;
   --font-meta: 'IBM Plex Mono', Consolas, monospace;
-  --font-size-h1: clamp(2.75rem, 4.35vw, 4.9rem);
-  --font-size-h2: clamp(2.15rem, 3.55vw, 3.55rem);
-  --font-size-h3: clamp(1.55rem, 1.9vw, 2.05rem);
+  --font-size-h1: clamp(3.5rem, 5.5vw, 5.7rem);
+  --font-size-h2: clamp(2.6rem, 4.15vw, 4.25rem);
+  --font-size-h3: clamp(1.65rem, 2.1vw, 2.2rem);
   --font-size-h4: 1.25rem;
   --font-size-body: 1rem;
   --font-size-small: .875rem;
@@ -35,16 +35,16 @@
   --color-secondary-hover: #b5f7d0;
   --color-secondary-active: #65ca94;
   --color-secondary-disabled: #9cb9a8;
-  --color-background: #f0f5ed;
-  --color-background-dark: #071815;
+  --color-background: #f5f5ef;
+  --color-background-dark: #0b1916;
   --color-surface: #ffffff;
-  --color-surface-muted: #f2f4eb;
-  --color-surface-dark: #0b251d;
-  --color-surface-dark-raised: #183c2f;
-  --color-surface-dark-hover: #22503a;
+  --color-surface-muted: #ecefe6;
+  --color-surface-dark: #102820;
+  --color-surface-dark-raised: #1a3b30;
+  --color-surface-dark-hover: #245441;
   --color-surface-selected: #e6f6e9;
-  --color-text-primary: #10271f;
-  --color-text-muted: #4c6256;
+  --color-text-primary: #13251f;
+  --color-text-muted: #485c50;
   --color-text-on-dark: #f1f7ec;
   --color-text-on-dark-muted: #c7dacc;
   --color-border: #cbd9cb;
