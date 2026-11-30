@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { Action } from '../../shared/ui/Action'
+import brandMark from '../../assets/hero/brand-route.svg'
 import layout from '../../shared/layout/Section.module.css'
 import styles from './SiteChrome.module.css'
 
@@ -8,6 +9,7 @@ const mobileMore = [['services', 'Услуги'], ['work', 'Работы'], ['pr
 
 function Brand() {
   return <a href="#top" className={styles.brand} aria-label="CREATOR, на главную">
+    <img className={styles.brandMark} src={brandMark} alt="" width="40" height="40" />
     <span>CREATOR<span className={styles.brandDot}>.</span></span>
   </a>
 }

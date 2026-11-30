@@ -4,7 +4,7 @@
 .sectionHead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .44fr); align-items: end; gap: 1.5rem 4rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
 .eyebrow { color: var(--signal-strong); font-size: .78rem; font-weight: 700; letter-spacing: .095em; text-transform: uppercase; }
 .onDark { color: var(--signal); }
-.heading { max-width: 22ch; font-size: clamp(2.35rem, 4.2vw, 4.25rem); font-weight: 700; line-height: 1.08; letter-spacing: -.06em; text-wrap: balance; }
+.heading { max-width: 22ch; font-family: 'Unbounded', 'IBM Plex Sans', sans-serif; font-size: clamp(2.15rem, 3.55vw, 3.55rem); font-weight: 700; line-height: 1.16; letter-spacing: -.065em; text-wrap: balance; }
 .sectionHead .heading, .band .heading { margin-top: 1rem; }
 .sectionHead > p { max-width: 35ch; color: var(--muted); font-size: 1.08rem; line-height: 1.55; }
 .band { background: var(--deep); color: var(--on-dark); padding-block: clamp(5rem, 8vw, 8rem); }
@@ -18,7 +18,7 @@
   .bound { width: min(100% - 2.5rem, 38rem); }
   .section, .section + .section, .band { padding-block: 4.5rem; }
   .sectionHead { display: block; margin-bottom: 2rem; }
-  .heading { font-size: clamp(2.2rem, 9vw, 3.2rem); }
+  .heading { font-size: clamp(2rem, 7.4vw, 3rem); }
   .sectionHead > p { margin-top: 1.2rem; font-size: 1rem; }
   .split { grid-template-columns: minmax(0, 1fr); }
 }
