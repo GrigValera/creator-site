@@ -9,9 +9,9 @@ import styles from './RouteDiagram.module.css'
 
 const entrance = 'M110 365H230V185H350'
 const variants = [
-  { id: 'a', path: `${entrance}H455V90H575V325`, exit: 'M350 185H455V90H575V325', approach: 38.974, junction: 43.077, departure: 47.179 },
-  { id: 'b', path: `${entrance}H470V365H535`, exit: 'M350 185H470V365H535', approach: 48.407, junction: 53.503, departure: 58.599 },
-  { id: 'c', path: `${entrance}V445H575V405`, exit: 'M350 185V445H575V405', approach: 40.212, junction: 44.444, departure: 48.677 },
+  { id: 'a', path: `${entrance}H455V90H575V325`, exit: 'M350 185H455V90H575V325', junction: 43.077 },
+  { id: 'b', path: `${entrance}H470V365H535`, exit: 'M350 185H470V365H535', junction: 53.503 },
+  { id: 'c', path: `${entrance}V445H575V405`, exit: 'M350 185V445H575V405', junction: 44.444 },
 ]
 
 function IconImage({ href, x, y, width = 72, height = width, className }) {
@@ -36,9 +36,6 @@ export function RouteDiagram() {
         <pattern id="hero-route-grid" width="44" height="44" patternUnits="userSpaceOnUse">
           <path d="M44 0H0V44" fill="none" stroke="#9FCFB2" strokeWidth="1" opacity=".15" />
         </pattern>
-        <linearGradient id="hero-route-trail" x1="0" x2="1" y1="0" y2="1">
-          <stop stopColor="#FFB58D" /><stop offset="1" stopColor="#FFE0B9" />
-        </linearGradient>
       </defs>
       <rect width="700" height="540" fill="url(#hero-route-grid)" />
       <path d={entrance} className={styles.entryTrack} />
@@ -47,10 +44,11 @@ export function RouteDiagram() {
         <circle cx="230" cy="365" r="4" /><circle cx="455" cy="90" r="4" />
         <circle cx="470" cy="365" r="4" /><circle cx="350" cy="445" r="4" />
       </g>
-      {variants.map(({ id, path, approach, junction, departure }) =>
+      {variants.map(({ id, path, exit, junction }) =>
         <g key={id} className={`${styles.option} ${styles[`option${id}`]}`}
-          style={{ '--approach': `${approach}%`, '--junction': `${junction}%`, '--departure': `${departure}%`, '--junction-dash': junction }}>
-          <path d={path} pathLength="100" className={styles.trail} />
+          style={{ '--junction': `${junction}%` }}>
+          <path d={entrance} pathLength="100" className={styles.entryTrail} />
+          <path d={exit} pathLength="100" className={styles.exitTrail} />
           <g className={styles.plane} style={{ offsetPath: `path('${path}')` }}>
             <IconImage href={plane} x={-24} y={-17} width={48} height={34} className={styles.planeImage} />
           </g>
@@ -61,12 +59,12 @@ export function RouteDiagram() {
       </Stage>
       <Stage name="solution" x={350} y={185}>
         <g className={styles.idleFace}>
-          <IconImage href={gearIdle} x={309} y={175} width={48} className={styles.gearLarge} />
-          <IconImage href={gearIdle} x={346} y={146} width={38} className={styles.gearSmall} />
+          <IconImage href={gearIdle} x={320} y={175} width={36} className={styles.gearLarge} />
+          <IconImage href={gearIdle} x={350} y={161} width={28} className={styles.gearSmall} />
         </g>
         <g className={styles.activeFace}>
-          <IconImage href={gearActive} x={309} y={175} width={48} className={`${styles.gearLarge} ${styles.gearForward}`} />
-          <IconImage href={gearActive} x={346} y={146} width={38} className={`${styles.gearSmall} ${styles.gearReverse}`} />
+          <IconImage href={gearActive} x={320} y={175} width={36} className={`${styles.gearLarge} ${styles.gearForward}`} />
+          <IconImage href={gearActive} x={350} y={161} width={28} className={`${styles.gearSmall} ${styles.gearReverse}`} />
         </g>
       </Stage>
       <Stage name="launch" x={575} y={365}>

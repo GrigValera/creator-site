@@ -1,7 +1,7 @@
 .diagram { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 1.25rem 0 1.25rem clamp(1.4rem, 3vw, 3rem); border-left: 1px solid #76a98b66; }
 .diagramHeader { display: flex; justify-content: space-between; gap: 1rem; padding: 0 .55rem; color: #abd2ba; font: 700 .76rem/1.4 'IBM Plex Mono', Consolas, monospace; letter-spacing: .07em; }
 .map { display: block; width: 100%; height: auto; overflow: visible; }
-.entryTrack, .branchTrack, .trail { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.entryTrack, .branchTrack, .entryTrail, .exitTrail { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .entryTrack { stroke: #9cd9b0ad; stroke-width: 2.8; }
 .branchTrack { stroke: #a0cbb0a3; stroke-width: 2.1; stroke-dasharray: 5 10; }
 .waypoints circle { fill: #0d3024; stroke: #a6e7bc; stroke-width: 2; }
@@ -9,7 +9,9 @@
 .optiona { animation: optionA 30s steps(1, end) infinite; }
 .optionb { animation: optionB 30s steps(1, end) infinite; }
 .optionc { animation: optionC 30s steps(1, end) infinite; }
-.trail { stroke: url(#hero-route-trail); stroke-width: 5; stroke-dasharray: 0 100; filter: drop-shadow(0 0 5px #ffb992a6); animation: trace 10s linear infinite; }
+.entryTrail, .exitTrail { stroke-width: 4.5; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.entryTrail { stroke: var(--color-primary); filter: drop-shadow(0 0 4px #ffb99288); animation: entryTrace 10s linear infinite; }
+.exitTrail { stroke: var(--color-secondary); filter: drop-shadow(0 0 4px #90edbb88); animation: exitTrace 10s linear infinite; }
 .plane { offset-distance: 0%; offset-rotate: auto; opacity: 0; filter: drop-shadow(0 0 7px #ffb99299); animation: flight 10s linear infinite; }
 .planeImage { transform: rotate(43deg); }
 .stageHalo { fill: #85e6b00d; stroke: #9ad9ad52; stroke-width: 1.2; }
@@ -38,15 +40,16 @@
 @keyframes optionA { 0%, 33.32% { opacity: 1; } 33.34%, 100% { opacity: 0; } }
 @keyframes optionB { 0%, 33.32% { opacity: 0; } 33.34%, 66.65% { opacity: 1; } 66.67%, 100% { opacity: 0; } }
 @keyframes optionC { 0%, 66.65% { opacity: 0; } 66.67%, 99.99% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes trace { 0%, 5% { stroke-dasharray: 0 100; opacity: 0; } 6% { opacity: 1; } 37%, 53% { stroke-dasharray: var(--junction-dash) 100; opacity: 1; } 85%, 95% { stroke-dasharray: 100 100; opacity: 1; } 99%, 100% { stroke-dasharray: 100 100; opacity: 0; } }
-@keyframes flight { 0%, 5% { offset-distance: 0%; opacity: 0; } 6% { opacity: 1; } 35% { offset-distance: var(--approach); opacity: 1; } 37%, 53% { offset-distance: var(--junction); opacity: 0; } 54% { offset-distance: var(--departure); opacity: 0; } 55% { opacity: 1; } 85% { offset-distance: 100%; opacity: 1; } 86%, 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes entryTrace { 0%, 5% { stroke-dashoffset: 100; opacity: 0; } 6% { opacity: 1; } 37%, 94% { stroke-dashoffset: 0; opacity: 1; } 99%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes exitTrace { 0%, 53% { stroke-dashoffset: 100; opacity: 0; } 54% { opacity: 1; } 85%, 94% { stroke-dashoffset: 0; opacity: 1; } 99%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes flight { 0%, 5% { offset-distance: 0%; opacity: 0; } 6% { opacity: 1; } 37% { offset-distance: var(--junction); opacity: 1; } 38%, 53% { offset-distance: var(--junction); opacity: 0; } 54% { offset-distance: var(--junction); opacity: 1; } 85% { offset-distance: 100%; opacity: 1; } 86%, 100% { offset-distance: 100%; opacity: 0; } }
 @keyframes flipTask { 0%, 6% { transform: scaleX(1); } 8% { transform: scaleX(.04); } 10%, 100% { transform: scaleX(1); } }
 @keyframes flipSolution { 0%, 38% { transform: scaleX(1); } 41% { transform: scaleX(.04); } 44%, 100% { transform: scaleX(1); } }
 @keyframes flipLaunch { 0%, 85% { transform: scaleX(1); } 88% { transform: scaleX(.04); } 91%, 100% { transform: scaleX(1); } }
-@keyframes idleTask { 0%, 7.99% { opacity: 1; } 8%, 100% { opacity: 0; } }
-@keyframes activeTask { 0%, 7.99% { opacity: 0; } 8%, 100% { opacity: 1; } }
-@keyframes idleSolution { 0%, 40.99% { opacity: 1; } 41%, 100% { opacity: 0; } }
-@keyframes activeSolution { 0%, 40.99% { opacity: 0; } 41%, 100% { opacity: 1; } }
+@keyframes idleTask { 0%, 7.99%, 38%, 100% { opacity: 1; } 8%, 37.99% { opacity: 0; } }
+@keyframes activeTask { 0%, 7.99%, 38%, 100% { opacity: 0; } 8%, 37.99% { opacity: 1; } }
+@keyframes idleSolution { 0%, 40.99%, 62%, 100% { opacity: 1; } 41%, 61.99% { opacity: 0; } }
+@keyframes activeSolution { 0%, 40.99%, 62%, 100% { opacity: 0; } 41%, 61.99% { opacity: 1; } }
 @keyframes idleLaunch { 0%, 87.99% { opacity: 1; } 88%, 100% { opacity: 0; } }
 @keyframes activeLaunch { 0%, 87.99% { opacity: 0; } 88%, 100% { opacity: 1; } }
 @keyframes gearForward { 0%, 43% { transform: rotate(0); } 53%, 100% { transform: rotate(360deg); } }
@@ -54,4 +57,4 @@
 @keyframes liftoff { 0%, 89% { transform: translateY(0); } 96%, 100% { transform: translateY(-19px); } }
 @keyframes exhaust { 0%, 89% { opacity: 0; transform: scaleY(.25); } 92% { opacity: 1; transform: scaleY(1); } 96% { opacity: 1; transform: scaleY(1.3); } 99%, 100% { opacity: 0; transform: scaleY(.5); } }
 @media (max-width: 60rem) { .diagram { display: none; } .diagram * { animation: none !important; } }
-@media (prefers-reduced-motion: reduce) { .diagram * { animation: none !important; } .option { opacity: 0; } .optiona { opacity: 1; } .trail, .plane { opacity: 0; } .idleFace { opacity: 1 !important; } .activeFace { opacity: 0 !important; } }
+@media (prefers-reduced-motion: reduce) { .diagram * { animation: none !important; } .option { opacity: 0; } .optiona { opacity: 1; } .entryTrail, .exitTrail, .plane { opacity: 0; } .idleFace { opacity: 1 !important; } .activeFace { opacity: 0 !important; } }
