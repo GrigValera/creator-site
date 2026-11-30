@@ -1,17 +1,7 @@
-.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35rem; }
-.work { min-width: 0; overflow: hidden; border: 1px solid var(--line); background: var(--white); }
-.screen { position: relative; display: block; overflow: hidden; background: #E7EAF0; text-decoration: none; }
-.screen img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: transform .24s ease; }
-.work:hover .screen img, .work:focus-within .screen img { transform: scale(1.035); }
-.screen > span { position: absolute; right: .9rem; bottom: .9rem; display: inline-flex; gap: .5rem; padding: .5rem .7rem; background: #142624F0; color: white; font-size: .76rem; font-weight: 700; }
-.work > div:not([class]) { padding: clamp(1.2rem, 2.5vw, 1.8rem); display: grid; gap: .55rem; }
-.workLinks { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; margin-top: .4rem; }
-.work h3 { font-size: clamp(1.5rem, 2.1vw, 1.9rem); line-height: 1.15; letter-spacing: -.04em; }
-.description { color: var(--muted); line-height: 1.55; }
-.scenario { line-height: 1.55; }
-.scenario strong { color: var(--signal-strong); }
-.note { color: var(--muted); font-size: .88rem; line-height: 1.5; }
-
-@media (max-width: 47rem) {
-  .two { grid-template-columns: minmax(0, 1fr); }
-}
+.pending { position: relative; display: grid; align-content: space-between; min-height: 24rem; padding: clamp(2rem, 5vw, 4.5rem); overflow: hidden; background: var(--deep-panel); color: var(--on-dark); }
+.pending::before { content: ''; position: absolute; width: 27rem; aspect-ratio: 1; right: 6%; top: -5rem; border: 5rem solid #8df0ba24; border-radius: 50%; }
+.pending::after { content: ''; position: absolute; right: -5rem; bottom: -8rem; width: 25rem; aspect-ratio: 1; border: 1px solid #8df0ba66; border-radius: 50%; }
+.pending > * { position: relative; z-index: 1; }
+.index, .end { color: var(--signal); font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.pending p { max-width: 38ch; margin-block: 2.5rem; font-size: clamp(1.6rem, 3vw, 2.9rem); line-height: 1.2; letter-spacing: -.045em; }
+@media (max-width: 47rem) { .pending { min-height: 23rem; } .pending::before { right: -13rem; } }

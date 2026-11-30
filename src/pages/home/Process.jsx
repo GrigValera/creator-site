@@ -8,8 +8,8 @@ const steps = [
 ]
 
 export function Process() {
-  return <Section id="process" titleId="process-title" className={styles.process}>
-    <SectionIntro titleId="process-title" label="Как работаем" title="Понятный путь от задачи до запуска" />
+  return <div className={styles.band}><Section id="process" titleId="process-title" className={styles.process}>
+    <SectionIntro titleId="process-title" label="03 / Подход" title="Понятный путь к запуску" inverted />
     <ol className={styles.steps}>
       {steps.map(step => <li key={step.number}>
         <span className={styles.number}>{step.number}</span>
@@ -17,5 +17,5 @@ export function Process() {
         <p>{step.text}</p>
       </li>)}
     </ol>
-  </Section>
+  </Section></div>
 }

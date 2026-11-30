@@ -1,43 +1,25 @@
-.card > p:not(.cardType), .serviceCard p { color: var(--muted); line-height: 1.6; }
-.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; }
-.card, .serviceCard { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: .85rem; padding: clamp(1.15rem, 2.3vw, 1.75rem); border: 1px solid var(--line); background: var(--white); }
-.card { position: relative; overflow: hidden; padding-top: clamp(1.65rem, 3vw, 2.2rem); transition: border-color .2s, box-shadow .2s, transform .2s; }
-.card::before { content: ''; position: absolute; height: .3rem; inset: 0 0 auto; background: var(--signal); }
-.card:hover, .card:focus-within { border-color: var(--signal-strong); transform: translateY(-2px); }
-.card h3 { font-size: clamp(1.35rem, 2.1vw, 1.5rem); line-height: 1.2; letter-spacing: -.03em; }
-.cardType {
-  color: var(--signal-strong);
-  font-weight: 700;
-  font-size: .875rem;
-  letter-spacing: .035em;
-  text-transform: uppercase;
-}
-.index { color: var(--signal-strong); font-size: 2rem; font-weight: 700; line-height: 1; }
-.details { width: 100%; padding-top: .6rem; border-top: 1px solid var(--line); }
-.details summary { display: flex; justify-content: space-between; gap: .5rem; font-weight: 750; list-style: none; }
+.card > p:not(.cardType), .serviceCard p { color: var(--muted); line-height: 1.55; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+.card { position: relative; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; min-height: 25rem; padding: clamp(1.35rem, 2.4vw, 2rem); border: 1px solid var(--line); border-top: 3px solid var(--signal-strong); background: var(--white); transition: border-color .22s, box-shadow .22s, transform .22s; }
+.card:nth-child(2) { border-top-color: #39a275; }
+.card:nth-child(3) { border-top-color: #7fa58a; }
+.card:hover, .card:focus-within { border-color: #8bbb9d; box-shadow: 0 1.2rem 2.5rem #0c382012; transform: translateY(-3px); }
+.index { color: var(--signal-strong); font-size: 1.6rem; font-weight: 700; line-height: 1; letter-spacing: -.05em; }
+.cardType { color: var(--signal-strong); font-size: .76rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.card h3 { margin-top: .7rem; font-size: clamp(1.7rem, 2.35vw, 2.5rem); line-height: 1.13; letter-spacing: -.055em; }
+.card > p:not(.cardType) { font-size: 1rem; }
+.details { width: 100%; padding-top: .75rem; border-top: 1px solid var(--line); }
+.details summary { display: flex; justify-content: space-between; gap: .7rem; font-weight: 700; list-style: none; }
 .details summary::-webkit-details-marker { display: none; }
-.details summary span { color: var(--signal-strong); font-size: 1.3rem; line-height: 1; transition: transform .2s; }
+.details summary span { color: var(--signal-strong); font-size: 1.4rem; line-height: 1; transition: transform .2s; }
 .details[open] summary span { transform: rotate(45deg); }
 .details p { margin-top: .65rem; font-size: .9rem; line-height: 1.5; }
-.features { align-self: stretch; display: grid; gap: .38rem; margin: .12rem 0 .45rem; padding: .72rem 0 0 1.05rem; border-top: 1px solid var(--line); color: var(--ink); line-height: 1.45; }
-.details .features { border-top: 0; }
-.cardEstimate, .serviceCard a { margin-top: auto; }
-.cardEstimate { display: grid; justify-items: start; padding-top: .25rem; }
-.startingPrice { color: var(--ink); font-size: 1.16rem; font-weight: 750; }
-.estimateNote { color: var(--muted); font-size: .875rem; }
-.serviceGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2rem; border-top: 1px solid var(--ink); }
-.serviceCard { padding: 1.5rem .4rem 1.8rem 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; }
-.serviceIndex { color: var(--signal-strong); font-size: 1.15rem; font-weight: 700; }
-.serviceCard h3 { font-size: 1.12rem; line-height: 1.25; }
-
-@media (max-width: 61rem) {
-  .serviceGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (max-width: 47rem) {
-  .three { grid-template-columns: minmax(0, 1fr); }
-}
-
-@media (max-width: 25rem) {
-  .serviceGrid { grid-template-columns: minmax(0, 1fr); }
-}
+.features { display: grid; gap: .4rem; margin: 0; padding: .8rem 0 0 1.1rem; line-height: 1.48; }
+.cardEstimate { margin-top: auto; padding-top: .5rem; }
+.serviceGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1.75rem; border-top: 1px solid var(--ink); }
+.serviceCard { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: .8rem; min-height: 13.5rem; padding: 1.5rem .4rem 1.5rem 0; border-bottom: 1px solid var(--line); }
+.serviceIndex { color: var(--signal-strong); font-size: .85rem; font-weight: 700; }
+.serviceCard h3 { font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.22; letter-spacing: -.03em; }
+.serviceCard a { margin-top: auto; }
+@media (max-width: 61rem) { .serviceGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .card { padding: 1.3rem; } .card h3 { font-size: 1.55rem; } }
+@media (max-width: 47rem) { .three, .serviceGrid { grid-template-columns: minmax(0, 1fr); } .card { min-height: 0; padding: 1.5rem; } .card h3 { font-size: 1.9rem; } .serviceCard { min-height: 0; } }

@@ -5,10 +5,10 @@ export function Section({ id, titleId, className, children }) {
   return <section id={id} aria-labelledby={titleId} className={classes}>{children}</section>
 }
 
-export function SectionIntro({ titleId, label, title, children }) {
+export function SectionIntro({ titleId, label, title, children, inverted = false }) {
   return <div className={styles.sectionHead}>
     <div>
-      <p className={styles.eyebrow}>{label}</p>
+      <p className={`${styles.eyebrow} ${inverted ? styles.onDark : ''}`}>{label}</p>
       <h2 className={styles.heading} id={titleId}>{title}</h2>
     </div>
     {children && <p>{children}</p>}
