@@ -26,7 +26,7 @@ const tasks = [
 
 export function TaskPaths({ onSelect }) {
   return <div className={styles.band}><Section id="tasks" titleId="tasks-title">
-    <SectionIntro titleId="tasks-title" label="01 / Ваша задача" title="С чего начнём?" inverted />
+    <SectionIntro titleId="tasks-title" label="01 / Ваша задача" title="С чего начнём?" />
     <ul className={styles.grid}>
       {tasks.map(({ title, description, href, route, project }, index) => <li key={title}>
         <a href={href} className={styles.path} onClick={route ? () => onSelect(route, project) : undefined}>
