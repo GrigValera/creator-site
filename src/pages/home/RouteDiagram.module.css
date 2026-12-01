@@ -5,16 +5,25 @@
   min-width: 0;
   padding: var(--space-xl) 0 var(--space-xl) clamp(1rem, 2vw, 2rem);
   border-left: var(--border-width) solid var(--color-border-on-dark-muted);
-  --grid-line: color-mix(in srgb, var(--color-secondary) 13%, transparent);
+  --grid-line: color-mix(in srgb, var(--color-secondary) 8%, transparent);
   --cycle: 10s;
   background:
     linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
-    radial-gradient(ellipse at 50% 52%, var(--color-surface-dark-raised), transparent 75%);
-  background-size: 2rem 2rem, 2rem 2rem, 100% 100%;
+    radial-gradient(ellipse at 20% 62%, color-mix(in srgb, var(--color-surface-dark-raised) 65%, transparent), transparent 37%),
+    radial-gradient(ellipse at 53% 38%, var(--color-surface-dark-raised), transparent 52%),
+    radial-gradient(ellipse at 86% 61%, color-mix(in srgb, var(--color-surface-dark-raised) 70%, transparent), transparent 40%);
+  background-size: 2rem 2rem, 2rem 2rem, 100% 100%, 100% 100%, 100% 100%;
 }
 .map { display: block; width: 100%; height: auto; }
-.label { fill: var(--color-text-on-dark); stroke: var(--color-background-dark); stroke-width: 5; stroke-linejoin: round; paint-order: stroke; font: 700 17px var(--font-body); }
+.label { fill: var(--color-text-on-dark); font: 700 14px var(--font-body); }
+.caption { fill: var(--color-surface-dark); stroke: var(--color-border-on-dark-muted); }
+.sequence { fill: var(--color-secondary); font: 600 12px var(--font-meta); }
+.separator { stroke: var(--color-border-on-dark-muted); }
+.halo { fill: none; stroke: var(--color-secondary); opacity: .16; }
+.task .halo { animation: taskGlow var(--cycle) ease-out infinite; }
+.solution .halo { animation: solutionGlow var(--cycle) ease-out infinite; }
+.launch .halo { animation: launchGlow var(--cycle) ease-out infinite; }
 .track, .branch, .entryTrail, .exitTrail { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .track { stroke: var(--color-border-on-dark); stroke-width: 2; }
 .branch { stroke: var(--color-border-on-dark); stroke-width: 1.5; stroke-dasharray: 2 7; }
@@ -40,9 +49,9 @@
 .flightVariant { visibility: hidden; animation: branch calc(3 * var(--cycle)) steps(1, end) infinite; }
 .flightVariant[data-branch='center'] { animation-delay: calc(-2 * var(--cycle)); }
 .flightVariant[data-branch='lower'] { animation-delay: calc(-1 * var(--cycle)); }
-.entryTrail, .exitTrail { stroke-width: 3; stroke-dasharray: 100 100; stroke-dashoffset: 100; }
-.entryTrail { stroke: var(--color-primary); animation: traceEntry var(--cycle) linear infinite; }
-.exitTrail { stroke: var(--color-secondary); animation: traceExit var(--cycle) linear infinite; }
+.entryTrail, .exitTrail { stroke-width: 2.6; stroke-dasharray: 100 100; filter: drop-shadow(0 0 3px currentColor); stroke-dashoffset: 100; }
+.entryTrail { color: var(--color-primary); stroke: currentColor; animation: traceEntry var(--cycle) linear infinite; }
+.exitTrail { color: var(--color-secondary); stroke: currentColor; animation: traceExit var(--cycle) linear infinite; }
 .plane {
   offset-path: var(--flight-path);
   offset-position: 0 0;
@@ -51,7 +60,7 @@
   color: var(--color-primary);
   --plane-fold: color-mix(in srgb, currentColor 73%, var(--color-background-dark));
   --plane-shade: color-mix(in srgb, currentColor 48%, var(--color-background-dark));
-  animation: flight var(--cycle) linear infinite, planeColor var(--cycle) steps(1, end) infinite;
+  animation: flight var(--cycle) linear infinite, visibilityFlight var(--cycle) linear infinite, planeColor var(--cycle) steps(1, end) infinite;
 }
 .motionControl {
   justify-self: end;
@@ -71,14 +80,17 @@
 @keyframes traceEntry { 0%, 10% { stroke-dashoffset: 100; opacity: 1; } 36%, 94% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
 @keyframes traceExit { 0%, 55% { stroke-dashoffset: 100; opacity: 1; } 81%, 94% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
 @keyframes flight {
-  0%, 9% { offset-distance: 0%; opacity: 0; }
-  10% { offset-distance: 0%; opacity: 1; }
-  35% { opacity: 1; }
-  36%, 54% { offset-distance: var(--junction); opacity: 0; }
-  55% { offset-distance: var(--junction); opacity: 1; }
-  80% { opacity: 1; }
-  81%, 100% { offset-distance: 100%; opacity: 0; }
+  0%, 10% { offset-distance: 0%; }
+  36%, 55% { offset-distance: var(--junction); }
+  81%, 100% { offset-distance: 100%; }
 }
+@keyframes visibilityFlight {
+  0%, 10%, 36%, 55%, 81%, 100% { opacity: 0; }
+  12%, 34%, 57%, 79% { opacity: 1; }
+}
+@keyframes taskGlow { 0%, 7%, 23%, 100% { opacity: .16; } 12% { opacity: .68; } }
+@keyframes solutionGlow { 0%, 35%, 63%, 100% { opacity: .16; } 43%, 52% { opacity: .75; } }
+@keyframes launchGlow { 0%, 81%, 100% { opacity: .16; } 88%, 92% { opacity: .8; } }
 @keyframes planeColor { 0% { color: var(--color-primary); } 55%, 100% { color: var(--color-secondary); } }
 @keyframes taskFlip { 0%, 8%, 14%, 96%, 100% { transform: scaleX(1); } 11%, 98% { transform: scaleX(.08); } }
 @keyframes solutionFlip { 0%, 36%, 44%, 57%, 65%, 100% { transform: scaleX(1); } 40%, 61% { transform: scaleX(.08); } }
@@ -91,7 +103,7 @@
 @keyframes launchActive { 0%, 98%, 100% { visibility: hidden; } 85% { visibility: visible; } }
 @keyframes wheel { 0%, 40% { transform: rotate(17deg); } 55%, 100% { transform: rotate(233deg); } }
 @keyframes pinion { 0%, 40% { transform: rotate(-22.25deg); } 55%, 100% { transform: rotate(-292.25deg); } }
-@keyframes liftoff { 0%, 88%, 100% { transform: translateY(0); } 96%, 98% { transform: translateY(-16px); } }
+@keyframes liftoff { 0%, 88%, 100% { transform: translateY(0); } 96%, 98% { transform: translateY(-25px); } }
 @keyframes flame { 0%, 85% { transform: scaleY(.65); } 89%, 100% { transform: scaleY(1.1); } }
 @media (max-width: 60rem) { .diagram { display: none; } .diagram * { animation: none; } }
 @media (prefers-reduced-motion: reduce) {

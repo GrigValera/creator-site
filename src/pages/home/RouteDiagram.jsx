@@ -3,17 +3,20 @@ import { PaperPlane } from '../../shared/ui/PaperPlane'
 import { RouteSymbol } from './RouteSymbol'
 import styles from './RouteDiagram.module.css'
 
-// Coordinates are shared by the drawn paths and the CSS motion path.
-const approach = 'M80 320H168V208H278'
-const entryLength = 88 + 112 + 110
+// A quadratic right-angle turn replaces two straight segments of this radius.
+const cornerLoss = 10 * (2 - (1 + Math.asinh(1) / Math.SQRT2))
+const approach = 'M80 320H158Q168 320 168 310V218Q168 208 178 208H278'
+const entryLength = 310 - 2 * cornerLoss
 const branches = [
-  { id: 'upper', segments: 'V96H534V320', length: 112 + 256 + 224 },
-  { id: 'center', segments: 'H426V320H534', length: 148 + 112 + 108 },
-  { id: 'lower', segments: 'V402H534V320', length: 194 + 256 + 82 },
+  { id: 'upper', segments: 'V106Q278 96 288 96H524Q534 96 534 106V320', length: 592 - 2 * cornerLoss },
+  { id: 'center', segments: 'H416Q426 208 426 218V310Q426 320 436 320H534', length: 368 - 2 * cornerLoss },
+  { id: 'lower', segments: 'V420Q278 430 288 430H524Q534 430 534 420V320', length: 588 - 2 * cornerLoss },
 ]
 
-function Stage({ kind, x, y, label, labelY }) {
+function Stage({ kind, x, y, sequence, label, caption }) {
+  const [captionX, captionY, captionWidth] = caption
   return <g transform={`translate(${x} ${y})`} className={styles[kind]}>
+    <circle r="46" className={styles.halo} />
     <circle r="38" className={styles.disc} />
     <g className={styles.faces}>
       <svg x="-24" y="-24" width="48" height="48" viewBox="0 0 24 24" className={styles.idle}>
@@ -23,7 +26,12 @@ function Stage({ kind, x, y, label, labelY }) {
         <RouteSymbol kind={kind} active animated />
       </svg>
     </g>
-    <text y={labelY} textAnchor="middle" className={styles.label}>{label}</text>
+    <g transform={`translate(${captionX} ${captionY})`}>
+      <rect width={captionWidth} height="34" rx="5" className={styles.caption} />
+      <text x="10" y="22" className={styles.sequence}>{sequence}</text>
+      <path d="M32 9v16" className={styles.separator} />
+      <text x="42" y="22" className={styles.label}>{label}</text>
+    </g>
   </g>
 }
 
@@ -34,8 +42,8 @@ export function RouteDiagram() {
       <path d={approach} className={styles.track} />
       {branches.map(({ id, segments }) => <path key={id} d={`M278 208${segments}`} className={styles.branch} />)}
       <g className={styles.waypoints} aria-hidden="true">
-        <circle cx="168" cy="208" r="3" /><circle cx="534" cy="96" r="3" />
-        <circle cx="426" cy="320" r="3" /><circle cx="534" cy="402" r="3" />
+        <circle cx="220" cy="208" r="3" /><circle cx="474" cy="96" r="3" />
+        <circle cx="480" cy="320" r="3" /><circle cx="460" cy="430" r="3" />
       </g>
       {branches.map(({ id, segments, length }) => <g key={id} data-branch={id} className={styles.flightVariant} aria-hidden="true"
         style={{
@@ -48,9 +56,9 @@ export function RouteDiagram() {
           <g transform="translate(-15 -15)"><PaperPlane size={30} /></g>
         </g>
       </g>)}
-      <Stage kind="task" x={80} y={320} label="Задача" labelY={67} />
-      <Stage kind="solution" x={278} y={208} label="Решение" labelY={-52} />
-      <Stage kind="launch" x={534} y={320} label="Запуск" labelY={-52} />
+      <Stage kind="task" x={80} y={320} sequence="01" label="Уточняем задачу" caption={[-62, 52, 169]} />
+      <Stage kind="solution" x={278} y={208} sequence="02" label="Собираем решение" caption={[-199, -74, 190]} />
+      <Stage kind="launch" x={534} y={320} sequence="03" label="Запускаем продукт" caption={[-217, 48, 185]} />
     </svg>
     <button className={styles.motionControl} type="button" onClick={() => setPaused(value => !value)}>
       {paused ? 'Продолжить анимацию' : 'Пауза анимации'}

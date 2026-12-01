@@ -15,11 +15,23 @@ function Gear({ small = false, active = false, animated = false }) {
 }
 
 export function RouteSymbol({ kind, active = false, animated = false }) {
-  if (kind === 'task') return active ? <><path d="M12 6v8" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/><circle cx="12" cy="18" r="1.1" fill="currentColor"/></> : <><path d="M8.5 8.4a3.6 3.6 0 0 1 7 .9c0 2.7-3.5 2.8-3.5 5.2" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/><circle cx="12" cy="18" r="1.1" fill="currentColor"/></>
+  if (kind === 'task') return <g fill="currentColor">
+    {active
+      ? <path d="M10.1 4.1h3.8l-.77 10.65h-2.26z" />
+      : <path d="M6.1 8.13C6.45 5.55 8.64 3.8 12 3.8c3.34 0 5.66 1.97 5.66 4.73 0 2.27-1.28 3.5-3.29 4.75-.87.55-1.14 1.05-1.14 1.77h-3.1c0-1.8.68-2.93 2.25-3.95 1.24-.8 1.92-1.37 1.92-2.4 0-1.13-.92-1.84-2.3-1.84-1.53 0-2.48.62-2.72 1.96Z" />}
+    <path d="M12 17.2 14.05 19.25 12 21.3l-2.05-2.05Z" />
+  </g>
   if (kind === 'solution') return <><Gear active={active} animated={animated} /><Gear small active={active} animated={animated} /></>
-  return <g className={animated ? styles.liftoff : undefined} transform={active ? 'translate(0 -1)' : 'translate(0 2)'}>
-    <path d="M12 2.2c2.8 2.1 4.2 5.05 4.2 8.7l2.45 3.55v2.35l-4.3-1.2h-4.7l-4.3 1.2v-2.35l2.45-3.55c0-3.65 1.4-6.6 4.2-8.7Z M13.55 8.8a1.55 1.55 0 1 0-3.1 0 1.55 1.55 0 1 0 3.1 0Z" fill="currentColor" fillRule="evenodd"/>
-    {active && <path className={styles.flame} fill="var(--color-primary-active)" d="M10 18.4h4c.35 1.3-.55 3.42-2 4.55-1.45-1.13-2.35-3.25-2-4.55Z" />}
-    {!active && <path d="M6 18h12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />}
+  return <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+    <g className={animated ? styles.liftoff : undefined}>
+      <path d="M12 2.4C9.5 4.3 8.3 7.3 8.3 11.4l.55 4.2h6.3l.55-4.2C15.7 7.3 14.5 4.3 12 2.4Z" fill="currentColor" fillOpacity=".13" stroke="currentColor" strokeWidth="1.45" />
+      <path d="m8.4 11-2.35 2.3-.65 3.02 3.45-.72m6.75-4.6 2.35 2.3.65 3.02-3.45-.72M10.4 15.65v1.15h3.2v-1.15" stroke="currentColor" strokeWidth="1.25" />
+      <circle cx="12" cy="8.6" r="1.55" stroke="currentColor" strokeWidth="1.25" />
+      {active && <g className={styles.flame}>
+        <path d="M9.8 17.9h4.4c.4 1.5-1.2 4-2.2 5.3-1-1.3-2.6-3.8-2.2-5.3Z" fill="var(--color-primary-active)" />
+        <path d="M11.1 17.9h1.8c.18.8-.38 2.15-.9 3-.52-.85-1.08-2.2-.9-3Z" fill="var(--color-text-on-dark)" />
+      </g>}
+    </g>
+    {!active && <path d="M6.5 20.1h11M8.4 20.1v1.1m7.2-1.1v1.1" stroke="currentColor" strokeWidth="1.15" opacity=".8" />}
   </g>
 }
