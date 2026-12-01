@@ -1,14 +1,9 @@
+import { RouteSymbol } from '../pages/home/RouteSymbol'
 import { createRoot } from 'react-dom/client'
 import { Action } from '../shared/ui/Action'
 import { Icon } from '../shared/ui/Icon'
 import { TextField } from '../shared/ui/TextField'
 import { FormatVisual } from '../pages/home/FormatVisual'
-import questionIdle from '../assets/hero/question-idle.svg'
-import questionActive from '../assets/hero/question-active.svg'
-import gearIdle from '../assets/hero/gear-idle.svg'
-import gearActive from '../assets/hero/gear-active.svg'
-import rocketIdle from '../assets/hero/rocket-idle.svg'
-import rocketActive from '../assets/hero/rocket-active.svg'
 import '../styles/global.css'
 import styles from './styleguide.module.css'
 
@@ -23,9 +18,9 @@ const colors = [
 ]
 const icons = ['menu', 'close', 'plus', 'check']
 const stageSigns = [
-  ['Задача', questionIdle, questionActive],
-  ['Решение', gearIdle, gearActive],
-  ['Запуск', rocketIdle, rocketActive],
+  ['Задача', 'task', 'Запрос', 'Отправлен'],
+  ['Решение', 'solution', 'Готово к работе', 'Обрабатываем'],
+  ['Запуск', 'launch', 'На площадке', 'Взлёт'],
 ]
 const type = [
   ['h1', 'Главный заголовок', '--font-size-h1'], ['h2', 'Заголовок раздела', '--font-size-h2'],
@@ -102,7 +97,7 @@ function Styleguide() {
     </section>
     <section>
       <Title number="08" title="Знаки маршрута" description="Спокойная и активная грани показаны рядом без движения и свечения. На главной две сцепленные шестерёнки собираются из одного элемента набора." />
-      <div className={styles.stageSigns}>{stageSigns.map(([name, idle, active]) => <article key={name}><h3>{name}</h3><div><span><img src={idle} alt={`${name}: спокойная грань`} /><small>Ожидание</small></span><span><img src={active} alt={`${name}: активная грань`} /><small>Прибытие</small></span></div></article>)}</div>
+      <div className={styles.stageSigns}>{stageSigns.map(([name, kind, idle, active]) => <article key={name}><h3>{name}</h3><div><span><svg viewBox="0 0 24 24" aria-hidden="true"><RouteSymbol kind={kind} /></svg><small>{idle}</small></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><RouteSymbol kind={kind} active /></svg><small>{active}</small></span></div></article>)}</div>
       <p className={styles.usage}>Знак запуска показывает площадку в ожидании и ракету после прибытия. Это предметный вариант для ревью, а не утверждённый фирменный знак.</p>
     </section>
     <section>

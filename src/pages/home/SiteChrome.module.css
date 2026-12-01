@@ -2,8 +2,8 @@
 .header :focus-visible, .mobileDock :focus-visible { outline-color: var(--warm); }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 5.25rem; }
 .brand { display: inline-flex; align-items: center; gap: var(--space-s); flex: none; color: var(--color-text-on-dark); font-family: 'Unbounded', var(--font-display); font-size: 1.05rem; font-weight: var(--weight-bold); letter-spacing: -.07em; text-decoration: none; }
-.brandMark { display: block; flex: none; width: 2.5rem; height: 2.5rem; }
-.brandDot { color: var(--warm); }
+.brandMark { color: var(--color-secondary); display: block; flex: none; width: 2.5rem; height: 2.5rem; }
+
 .nav, .desktopLinks { display: flex; align-items: center; gap: clamp(1rem, 2.9vw, 2.3rem); }
 .mobileLinks, .mobileDock { display: none; }
 .nav a, .footer a { text-underline-offset: .3em; }

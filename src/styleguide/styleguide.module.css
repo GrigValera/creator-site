@@ -49,7 +49,8 @@
 .stageSigns h3 { margin-bottom: var(--space-m); font-size: var(--font-size-h4); }
 .stageSigns article > div { display: flex; justify-content: space-around; gap: var(--space-m); }
 .stageSigns span { display: grid; justify-items: center; gap: var(--space-xs); }
-.stageSigns img { width: 4.5rem; height: 4.5rem; }
+.stageSigns svg { width: 4.5rem; height: 4.5rem; padding: var(--space-s); color: var(--color-secondary); border: var(--border-width) solid var(--color-secondary); border-radius: 50%; }
+.stageSigns span:nth-child(2) svg { color: var(--color-primary); }
 .stageSigns small { color: var(--color-text-on-dark-muted); }
 .visuals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-m); }
 .visuals > div { display: grid; align-content: start; gap: var(--space-s); min-width: 0; }
