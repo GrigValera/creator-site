@@ -1,94 +1,100 @@
 .diagram {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  position: relative;
+  display: grid;
+  align-content: center;
   min-width: 0;
-  padding: 2.5rem 0 2.5rem clamp(1.5rem, 3vw, 3rem);
-  border-left: 1px solid var(--color-border-on-dark-muted);
-  background: radial-gradient(ellipse at 48% 45%, var(--color-surface-dark-raised), var(--color-surface-dark) 60%, var(--color-background-dark));
+  padding: var(--space-xl) 0 var(--space-xl) clamp(1rem, 2vw, 2rem);
+  border-left: var(--border-width) solid var(--color-border-on-dark-muted);
+  --grid-line: color-mix(in srgb, var(--color-secondary) 13%, transparent);
+  --cycle: 10s;
+  background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 52%, var(--color-surface-dark-raised), transparent 75%);
+  background-size: 2rem 2rem, 2rem 2rem, 100% 100%;
 }
-.diagramHeader, .diagramFooter {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  color: var(--color-text-on-dark-muted);
-  font: 600 .72rem/1.4 var(--font-meta);
-  letter-spacing: .085em;
-}
-.diagramHeader { padding-inline: .5rem 1.5rem; }
-.diagramFooter { align-items: center; justify-content: flex-start; margin: 0; padding: 0 1rem .25rem; }
-.diagramFooter span { width: 2rem; height: 1px; background: var(--color-primary); }
-.map { display: block; width: 100%; height: auto; overflow: visible; }
-.mapIndex { fill: var(--color-secondary); font: 600 13px var(--font-meta); letter-spacing: .04em; }
-.mapTitle { fill: var(--color-text-on-dark); font: 700 23px var(--font-body); letter-spacing: -.03em; }
-.entryTrack, .branchTrack, .entryTrail, .exitTrail { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.entryTrack { stroke: var(--color-border-on-dark); stroke-width: 2.5; }
-.branchTrack { stroke: var(--color-border-on-dark); stroke-width: 1.8; stroke-dasharray: 2 9; opacity: .9; }
-.waypoints circle { fill: var(--color-surface-dark); stroke: var(--color-secondary); stroke-width: 1.7; }
-.option { opacity: 0; }
-.optiona { animation: optionA 36s steps(1,end) infinite; }
-.optionb { animation: optionB 36s steps(1,end) infinite; }
-.optionc { animation: optionC 36s steps(1,end) infinite; }
-.entryTrail, .exitTrail { stroke-width: 4; stroke-dasharray: 100; stroke-dashoffset: 100; }
-.entryTrail { stroke: var(--color-primary); animation: entryTrace 12s linear infinite; }
-.exitTrail { stroke: var(--color-secondary); animation: exitTrace 12s linear infinite; }
+.map { display: block; width: 100%; height: auto; }
+.label { fill: var(--color-text-on-dark); stroke: var(--color-background-dark); stroke-width: 5; stroke-linejoin: round; paint-order: stroke; font: 700 17px var(--font-body); }
+.track, .branch, .entryTrail, .exitTrail { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.track { stroke: var(--color-border-on-dark); stroke-width: 2; }
+.branch { stroke: var(--color-border-on-dark); stroke-width: 1.5; stroke-dasharray: 2 7; }
+.waypoints { fill: var(--color-surface-dark); stroke: var(--color-secondary); stroke-width: 1.5; }
+.disc { fill: var(--color-surface-dark); stroke: var(--color-secondary); stroke-width: 1.5; }
+.idle { color: var(--color-secondary); }
+.active { color: var(--color-primary); visibility: hidden; }
+.faces { transform-origin: 0 0; }
+.task .faces { animation: taskFlip var(--cycle) infinite; }
+.solution .faces { animation: solutionFlip var(--cycle) infinite; }
+.launch .faces { animation: launchFlip var(--cycle) infinite; }
+.task .idle { animation: taskIdle var(--cycle) steps(1, end) infinite; }
+.task .active { animation: taskActive var(--cycle) steps(1, end) infinite; }
+.solution .idle { animation: solutionIdle var(--cycle) steps(1, end) infinite; }
+.solution .active { animation: solutionActive var(--cycle) steps(1, end) infinite; }
+.launch .idle { animation: launchIdle var(--cycle) steps(1, end) infinite; }
+.launch .active { animation: launchActive var(--cycle) steps(1, end) infinite; overflow: visible; }
+.wheel, .pinion { transform-origin: 0 0; }
+.wheel { animation: wheel var(--cycle) linear infinite; }
+.pinion { animation: pinion var(--cycle) linear infinite; }
+.liftoff .flame { transform-origin: center top; transform-box: fill-box; animation: flame var(--cycle) var(--ease-out) infinite; }
+.launch .active { animation: launchActive var(--cycle) steps(1, end) infinite, liftoff var(--cycle) var(--ease-out) infinite; }
+.flightVariant { visibility: hidden; animation: branch calc(3 * var(--cycle)) steps(1, end) infinite; }
+.flightVariant[data-branch='center'] { animation-delay: calc(-2 * var(--cycle)); }
+.flightVariant[data-branch='lower'] { animation-delay: calc(-1 * var(--cycle)); }
+.entryTrail, .exitTrail { stroke-width: 3; stroke-dasharray: 100 100; stroke-dashoffset: 100; }
+.entryTrail { stroke: var(--color-primary); animation: traceEntry var(--cycle) linear infinite; }
+.exitTrail { stroke: var(--color-secondary); animation: traceExit var(--cycle) linear infinite; }
 .plane {
   offset-path: var(--flight-path);
-  offset-distance: 0%;
-  offset-rotate: auto;
-  opacity: 0;
+  offset-position: 0 0;
+  offset-anchor: 0 0;
+  offset-rotate: auto 35deg;
   color: var(--color-primary);
-  animation: flight 12s linear infinite, planeColor 12s steps(1,end) infinite;
+  --plane-fold: color-mix(in srgb, currentColor 73%, var(--color-background-dark));
+  --plane-shade: color-mix(in srgb, currentColor 48%, var(--color-background-dark));
+  animation: flight var(--cycle) linear infinite, planeColor var(--cycle) steps(1, end) infinite;
 }
-.stageHalo { fill: none; stroke: var(--color-border-on-dark); stroke-width: 1; }
-.stageDisc { fill: var(--color-surface-dark); stroke: var(--color-secondary); stroke-width: 1.7; }
-.stage { color: var(--color-text-on-dark); }
-.task { color: var(--color-primary); }
-.solution { color: var(--color-secondary); }
-.launch { color: var(--color-text-on-dark); }
-.coin { transform-box: fill-box; transform-origin: center; }
-.task .coin { animation: flipTask 12s ease-in-out infinite; }
-.solution .coin { animation: flipSolution 12s ease-in-out infinite; }
-.launch .coin { animation: flipLaunch 12s ease-in-out infinite; }
-.activeFace { opacity: 0; }
-.task .idleFace { animation: idleTask 12s steps(1,end) infinite; }
-.task .activeFace { animation: activeTask 12s steps(1,end) infinite; }
-.solution .idleFace { animation: idleSolution 12s steps(1,end) infinite; }
-.solution .activeFace { animation: activeSolution 12s steps(1,end) infinite; }
-.launch .idleFace { animation: idleLaunch 12s steps(1,end) infinite; }
-.launch .activeFace { animation: activeLaunch 12s steps(1,end) infinite; }
-.questionWake { transform-box: fill-box; transform-origin: center; animation: questionWake 12s ease-in-out infinite; }
-.gearForward, .gearReverse { transform-box: fill-box; transform-origin: center; }
-.gearForward { animation: gearForward 12s ease-in-out infinite; }
-.gearReverse { animation: gearReverse 12s ease-in-out infinite; }
-.launchBurst { transform-box: fill-box; transform-origin: center; animation: launchBurst 12s ease-out infinite; }
-.confetti { transform-box: fill-box; transform-origin: center; animation: confetti 12s ease-out infinite; }
-@keyframes optionA { 0%, 33.32% { opacity: 1; } 33.34%, 100% { opacity: 0; } }
-@keyframes optionB { 0%, 33.32% { opacity: 0; } 33.34%, 66.65% { opacity: 1; } 66.67%, 100% { opacity: 0; } }
-@keyframes optionC { 0%, 66.65% { opacity: 0; } 66.67%, 100% { opacity: 1; } }
-@keyframes entryTrace { 0%, 5% { stroke-dashoffset: 100; opacity: 0; } 6% { opacity: 1; } 38%, 90% { stroke-dashoffset: 0; opacity: 1; } 100% { opacity: 0; } }
-@keyframes exitTrace { 0%, 53% { stroke-dashoffset: 100; opacity: 0; } 54% { opacity: 1; } 85%, 92% { stroke-dashoffset: 0; opacity: 1; } 100% { opacity: 0; } }
-@keyframes flight { 0%, 5% { offset-distance: 0%; opacity: 0; } 6% { opacity: 1; } 38% { offset-distance: var(--junction); opacity: 1; } 39%, 53% { offset-distance: var(--junction); opacity: 0; } 54% { offset-distance: var(--junction); opacity: 1; } 85% { offset-distance: 100%; opacity: 1; } 86%, 100% { offset-distance: 100%; opacity: 0; } }
-@keyframes planeColor { 0%, 53.99% { color: var(--color-primary); } 54%, 100% { color: var(--color-secondary); } }
-@keyframes flipTask { 0%, 6% { transform: scaleX(1); } 8% { transform: scaleX(.08); } 10%, 100% { transform: scaleX(1); } }
-@keyframes flipSolution { 0%, 38% { transform: scaleX(1); } 41% { transform: scaleX(.08); } 44%, 100% { transform: scaleX(1); } }
-@keyframes flipLaunch { 0%, 85% { transform: scaleX(1); } 88% { transform: scaleX(.08); } 91%, 100% { transform: scaleX(1); } }
-@keyframes idleTask { 0%, 7.99%, 38%, 100% { opacity: 1; } 8%, 37.99% { opacity: 0; } }
-@keyframes activeTask { 0%, 7.99%, 38%, 100% { opacity: 0; } 8%, 37.99% { opacity: 1; } }
-@keyframes idleSolution { 0%, 40.99%, 63%, 100% { opacity: 1; } 41%, 62.99% { opacity: 0; } }
-@keyframes activeSolution { 0%, 40.99%, 63%, 100% { opacity: 0; } 41%, 62.99% { opacity: 1; } }
-@keyframes idleLaunch { 0%, 87.99% { opacity: 1; } 88%, 100% { opacity: 0; } }
-@keyframes activeLaunch { 0%, 87.99% { opacity: 0; } 88%, 100% { opacity: 1; } }
-@keyframes gearForward { 0%, 42% { transform: rotate(0); } 54%, 100% { transform: rotate(360deg); } }
-@keyframes gearReverse { 0%, 42% { transform: rotate(0); } 54%, 100% { transform: rotate(-360deg); } }
-@keyframes questionWake { 0%, 8% { transform: translateY(0); } 10% { transform: translateY(-3px); } 12%, 100% { transform: translateY(0); } }
-@keyframes launchBurst { 0%, 88% { transform: scale(.85); opacity: .7; } 91% { transform: scale(1.18); opacity: 1; } 96%, 100% { transform: scale(1); opacity: 1; } }
-@keyframes confetti { 0%, 88% { opacity: 0; transform: scale(.5); } 91% { opacity: 1; transform: scale(1); } 100% { opacity: .35; transform: scale(1.45); } }
-@media (max-width: 60rem) { .diagram { display: none; } .diagram * { animation: none !important; } }
+.motionControl {
+  justify-self: end;
+  padding: var(--space-xs) var(--space-s);
+  min-height: 2.75rem;
+  background: var(--color-background-dark);
+  color: var(--color-text-on-dark-muted);
+  border: var(--border-width) solid var(--color-border-on-dark-muted);
+  border-radius: var(--radius-s);
+  font: inherit;
+  font-size: var(--font-size-small);
+  cursor: pointer;
+}
+.motionControl:hover { color: var(--color-text-on-dark); }
+.diagram[data-paused='true'] * { animation-play-state: paused; }
+@keyframes branch { 0% { visibility: visible; } 33.333333%, 100% { visibility: hidden; } }
+@keyframes traceEntry { 0%, 10% { stroke-dashoffset: 100; opacity: 1; } 36%, 94% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes traceExit { 0%, 55% { stroke-dashoffset: 100; opacity: 1; } 81%, 94% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes flight {
+  0%, 9% { offset-distance: 0%; opacity: 0; }
+  10% { offset-distance: 0%; opacity: 1; }
+  35% { opacity: 1; }
+  36%, 54% { offset-distance: var(--junction); opacity: 0; }
+  55% { offset-distance: var(--junction); opacity: 1; }
+  80% { opacity: 1; }
+  81%, 100% { offset-distance: 100%; opacity: 0; }
+}
+@keyframes planeColor { 0% { color: var(--color-primary); } 55%, 100% { color: var(--color-secondary); } }
+@keyframes taskFlip { 0%, 8%, 14%, 96%, 100% { transform: scaleX(1); } 11%, 98% { transform: scaleX(.08); } }
+@keyframes solutionFlip { 0%, 36%, 44%, 57%, 65%, 100% { transform: scaleX(1); } 40%, 61% { transform: scaleX(.08); } }
+@keyframes launchFlip { 0%, 81%, 89%, 96%, 100% { transform: scaleX(1); } 85%, 98% { transform: scaleX(.08); } }
+@keyframes taskIdle { 0%, 98%, 100% { visibility: visible; } 11% { visibility: hidden; } }
+@keyframes taskActive { 0%, 98%, 100% { visibility: hidden; } 11% { visibility: visible; } }
+@keyframes solutionIdle { 0%, 61%, 100% { visibility: visible; } 40% { visibility: hidden; } }
+@keyframes solutionActive { 0%, 61%, 100% { visibility: hidden; } 40% { visibility: visible; } }
+@keyframes launchIdle { 0%, 98%, 100% { visibility: visible; } 85% { visibility: hidden; } }
+@keyframes launchActive { 0%, 98%, 100% { visibility: hidden; } 85% { visibility: visible; } }
+@keyframes wheel { 0%, 40% { transform: rotate(17deg); } 55%, 100% { transform: rotate(233deg); } }
+@keyframes pinion { 0%, 40% { transform: rotate(-22.25deg); } 55%, 100% { transform: rotate(-292.25deg); } }
+@keyframes liftoff { 0%, 88%, 100% { transform: translateY(0); } 96%, 98% { transform: translateY(-16px); } }
+@keyframes flame { 0%, 85% { transform: scaleY(.65); } 89%, 100% { transform: scaleY(1.1); } }
+@media (max-width: 60rem) { .diagram { display: none; } .diagram * { animation: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .diagram * { animation: none !important; }
-  .option { opacity: 0 !important; }
-  .entryTrail, .exitTrail, .plane { opacity: 0 !important; }
-  .idleFace { opacity: 1 !important; }
-  .activeFace { opacity: 0 !important; }
+  .diagram * { animation: none; }
+  .flightVariant, .motionControl { display: none; }
 }
