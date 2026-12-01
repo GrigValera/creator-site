@@ -57,7 +57,9 @@ function Styleguide() {
     </section>
 
     <section>
-      <Title number="03" title="Типографика и ритм" description="IBM Plex Sans для текста и заголовков, Unbounded — для фирменного слова. Базовый шаг отступов — 8 px; малый шаг — 4 px." />
+      <Title number="03" title="Типографика и ритм" description="Manrope для заголовка первого экрана, IBM Plex Sans для основного текста и остальных заголовков, Unbounded для фирменного слова." />
+      <p style={{ fontFamily: 'var(--font-hero-display)', fontWeight: 700, fontSize: 'var(--font-size-h3)' }}>Сайты и сервисы</p>
+      <a href={new URL('../assets/fonts/Manrope-OFL.txt', import.meta.url).href}>Лицензия Manrope</a>
       <div className={styles.typeGrid}>{type.map(([name, sample, token]) => <div key={name}><code>{name} · {token}</code><p className={name.startsWith('h') ? styles.display : ''} style={{ fontSize: `var(${token})` }}>{sample}</p></div>)}</div>
       <div className={styles.spaceRow}>{['2xs','xs','s','m','l','xl','2xl','3xl','4xl'].map(name => <div key={name}><span style={{ width: `var(--space-${name})` }} /><code>{name}</code></div>)}</div>
     </section>

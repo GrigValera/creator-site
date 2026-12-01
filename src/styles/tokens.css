@@ -1,7 +1,7 @@
 :root {
   /* Anchors: IBM Plex Sans, peach action, deep green canvas, 8px rhythm. */
   --font-body: 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif;
-  --font-hero-display: Arial, sans-serif;
+  --font-hero-display: 'Manrope', var(--font-display);
   --font-display: 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif;
   --font-meta: 'IBM Plex Mono', Consolas, monospace;
   --font-size-h1: clamp(3.5rem, 5.5vw, 5.7rem);
