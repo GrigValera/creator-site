@@ -18,6 +18,9 @@
 .footer { background: var(--color-background-dark); color: var(--color-text-on-dark); padding-block: 2.2rem; border-top: var(--border-width) solid var(--color-border-on-dark-muted); }
 .footer > div { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .footer span { color: var(--on-dark-muted); }
+@media (min-width: 47.01rem) and (max-width: 55rem) {
+  .headerCta { display: none; }
+}
 @media (max-width: 47rem) {
   .bar { min-height: 4.4rem; gap: .7rem; }
   .brand { gap: .6rem; font-size: .96rem; }

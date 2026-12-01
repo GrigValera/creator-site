@@ -2,6 +2,8 @@
 .band > section { display: grid; grid-template-columns: minmax(0, .36fr) minmax(0, .64fr); gap: clamp(2.5rem, 5vw, 5rem); }
 .band > section > div:first-child { display: block; margin: 0; }
 .band > section > div:first-child h2 { max-width: 8ch; font-size: clamp(3.5rem, 5.2vw, 5.6rem); line-height: .98; }
+.band > section > div:first-child > p:last-child { max-width: 28ch; margin-top: var(--space-2xl); color: var(--color-text-muted); font-size: clamp(1.05rem, 1.45vw, 1.25rem); line-height: 1.55; }
+.band > section > div:first-child > p:last-child a { color: var(--color-success); text-decoration-thickness: 2px; text-underline-offset: .22em; }
 .band :focus-visible { outline-color: var(--color-background-dark); }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; border-top: var(--border-width) solid var(--color-success); border-left: var(--border-width) solid var(--color-success); list-style: none; }
 .path { display: flex; flex-direction: column; justify-content: space-between; min-height: 16rem; height: 100%; padding: clamp(1.4rem, 2.5vw, 2rem); border-right: var(--border-width) solid var(--color-success); border-bottom: var(--border-width) solid var(--color-success); background: var(--color-surface); color: var(--color-background-dark); text-decoration: none; transition: background var(--duration-normal) var(--ease-out), color var(--duration-normal) var(--ease-out); }
