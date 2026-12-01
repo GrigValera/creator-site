@@ -15,9 +15,9 @@ export function SectionIntro({ titleId, label, title, children, inverted = false
   </div>
 }
 
-export function SplitSection({ id, label, title, description, children }) {
+export function SplitSection({ id, label, title, description, tone, children }) {
   const titleId = id + '-title'
-  return <section id={id} className={styles.band} aria-labelledby={titleId}>
+  return <section id={id} className={styles.band} data-tone={tone} aria-labelledby={titleId}>
     <div className={styles.bound + ' ' + styles.split}>
       <div>
         <p className={styles.eyebrow}>{label}</p>

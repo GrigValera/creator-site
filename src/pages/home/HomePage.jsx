@@ -34,7 +34,7 @@ export function HomePage() {
       </SplitSection>
       <Portfolio />
       <Faq />
-      <SplitSection id="contact" label="Обратная связь" title="Обсудим задачу"
+      <SplitSection id="contact" label="Обратная связь" title="Обсудим задачу" tone="warm"
         description="Первичная консультация бесплатно. Опишите задачу своими словами — готовое ТЗ не требуется. Если вы выбрали состав проекта, он приложится к заявке.">
         <InquiryForm brief={brief} onRemoveBrief={() => setBrief(null)} />
       </SplitSection>

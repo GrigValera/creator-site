@@ -12,6 +12,10 @@
 .split { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
 .band .eyebrow { color: var(--signal); }
 .bandText { margin-top: 1.45rem; max-width: 35rem; color: var(--on-dark-muted); font-size: clamp(1.04rem, 1.65vw, 1.2rem); line-height: 1.62; }
+.band[data-tone='warm'] { background: color-mix(in srgb, var(--color-primary) 24%, var(--color-background)); color: var(--color-text-primary); }
+.band[data-tone='warm'] .eyebrow { color: var(--color-success); }
+.band[data-tone='warm'] .bandText { color: var(--color-text-muted); }
+.band[data-tone='warm'] :focus-visible { outline-color: var(--color-focus); }
 .visuallyHidden { position: absolute; overflow: hidden; clip-path: inset(50%); width: 1px; height: 1px; white-space: nowrap; }
 .actionLink { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink); text-decoration-color: var(--signal-strong); text-underline-offset: .24em; font-weight: 700; }
 @media (max-width: 47rem) {
