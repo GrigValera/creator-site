@@ -1,15 +1,15 @@
 .heroBand { background: var(--color-background-dark); color: var(--color-text-on-dark); }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: clamp(36rem, calc(100svh - 5.25rem), 50rem); align-items: stretch; }
-.copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-width: 0; padding: clamp(3rem, 4vw, 5rem) clamp(2rem, 3vw, 3.5rem) clamp(3rem, 4vw, 5rem) 0; }
+.copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-width: 0; padding: clamp(3rem, 4vw, 5rem) var(--space-m) clamp(3rem, 4vw, 5rem) 0; }
 .eyebrow { color: var(--color-secondary); font: var(--weight-bold) .78rem/1.4 var(--font-meta); letter-spacing: .095em; }
-.hero h1 { max-width: 15ch; margin-top: clamp(1.8rem, 3.2vw, 3rem); font-family: var(--font-hero-display); font-size: clamp(3.35rem, 5.15vw, 5.4rem); font-weight: 700; line-height: 1.02; letter-spacing: -.06em; text-wrap: balance; }
+.hero h1 { max-width: 15ch; margin-top: clamp(1.8rem, 3.2vw, 3rem); font-family: var(--font-hero-display); font-size: clamp(3.5rem, 5.8vw, 6.5625rem); font-weight: 700; line-height: 1.02; letter-spacing: -.075em; text-wrap: pretty; }
 .hero h1 span { color: var(--color-primary); }
 .intro { max-width: 44ch; margin-top: clamp(1.6rem, 2.4vw, 2.3rem); color: var(--on-dark-muted); font-size: clamp(1.1rem, 1.32vw, 1.3rem); line-height: 1.5; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.1rem 1.9rem; margin-top: clamp(2rem, 3vw, 2.8rem); }
 .note { max-width: 44ch; margin-top: var(--space-xl); color: var(--color-text-on-dark-muted); font-size: var(--font-size-small); line-height: 1.4; }
 .mobileSteps { display: none; }
 @media (max-width: 72rem) {
-  .hero h1 { font-size: clamp(3rem, 5.15vw, 4rem); }
+  .hero h1 { font-size: clamp(3rem, 5.5vw, 4rem); }
   .copy { padding-right: 1.5rem; }
 }
 @media (max-width: 60rem) {
