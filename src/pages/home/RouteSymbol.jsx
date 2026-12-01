@@ -27,8 +27,7 @@ export function RouteSymbol({ kind, active = false, animated = false }) {
   </g>
   if (kind === 'solution') return <><Gear active={active} animated={animated} /><Gear small active={active} animated={animated} /></>
   if (kind === 'platform') return <g fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M4.5 15.5h15l-1.5 3h-12zM8 18.5l-1 2m9-2 1 2M9 12.5h6" />
-    <path d="M12 5.5v4m-2-2 2-2 2 2" opacity=".75" />
+    <path d="M4.5 11.5h15l-1.5 3h-12zM8 14.5l-1.5 4m9.5-4 1.5 4M7.5 18.5h9M9 9h6" />
   </g>
   return <g fill="none" strokeLinecap="round" strokeLinejoin="round">
     <g className={animated ? styles.liftoff : undefined}>

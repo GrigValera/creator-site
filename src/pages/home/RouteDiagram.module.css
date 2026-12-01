@@ -3,7 +3,7 @@
   display: grid;
   align-content: center;
   min-width: 0;
-  padding: var(--space-xl) 0 var(--space-xl) clamp(1rem, 2vw, 2rem);
+  padding: var(--space-m) 0 var(--space-m) clamp(1rem, 2vw, 2rem);
   border-left: var(--border-width) solid var(--color-border-on-dark-muted);
   --grid-line: color-mix(in srgb, var(--color-secondary) 8%, transparent);
   --cycle: 10s;
@@ -15,7 +15,7 @@
     radial-gradient(ellipse at 86% 61%, color-mix(in srgb, var(--color-surface-dark-raised) 70%, transparent), transparent 40%);
   background-size: 2rem 2rem, 2rem 2rem, 100% 100%, 100% 100%, 100% 100%;
 }
-.map { display: block; width: 100%; height: auto; }
+.map { display: block; width: 100%; height: auto; max-height: max(18rem, calc(100svh - 10rem)); overflow: hidden; }
 .label { fill: var(--color-text-on-dark); font: 700 14px var(--font-body); }
 .caption { fill: var(--color-surface-dark); stroke: var(--color-border-on-dark-muted); }
 .sequence { fill: var(--color-secondary); font: 600 12px var(--font-meta); }
@@ -27,9 +27,7 @@
 .track, .branch, .entryTrail, .exitTrail { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .track { stroke: var(--color-border-on-dark); stroke-width: 2; }
 .branch { stroke: var(--color-border-on-dark); stroke-width: 1.5; stroke-dasharray: 2 7; }
-.ascentGuide { fill: none; stroke: var(--color-border-on-dark); opacity: .22; stroke-width: 1; }
-.ascent { opacity: 0; color: var(--color-primary); animation: rocketAscent var(--cycle) linear infinite; }
-.exhaust { stroke: var(--color-primary); stroke-width: 2; stroke-linecap: round; opacity: .55; stroke-dasharray: 3 10; filter: drop-shadow(0 0 4px var(--color-primary)); }
+.ascent { visibility: hidden; opacity: 0; color: var(--color-primary); animation: rocketAscent var(--cycle) linear infinite, rocketLife var(--cycle) steps(1, end) infinite; }
 .stageCaption { animation: captionReset var(--cycle) linear infinite; }
 .solution .stageCaption { animation-name: solutionCaption; }
 .launch .stageCaption { animation-name: launchCaption; }
@@ -126,11 +124,12 @@
 @keyframes wheel { 0%, 40% { transform: rotate(17deg); } 55%, 100% { transform: rotate(233deg); } }
 @keyframes pinion { 0%, 40% { transform: rotate(-22.25deg); } 55%, 100% { transform: rotate(-292.25deg); } }
 @keyframes rocketAscent {
-  0%, 84% { transform: translateY(0); opacity: 0; }
-  87% { transform: translateY(-13px); opacity: 1; animation-timing-function: cubic-bezier(.64,.02,.72,.49); }
-  96% { opacity: 1; }
+  0%, 87% { transform: translateY(-6px); opacity: 0; }
+  89% { transform: translateY(-26px); opacity: 1; animation-timing-function: cubic-bezier(.4,.06,.52,.65); }
+  96.5% { opacity: 1; }
   98%, 100% { transform: translateY(-267px); opacity: 0; }
 }
+@keyframes rocketLife { 0%, 98% { visibility: hidden; } 87% { visibility: visible; } }
 @keyframes flame { 0%, 85% { transform: scaleY(.65); } 89%, 100% { transform: scaleY(1.1); } }
 @media (max-width: 60rem) { .diagram { display: none; } .diagram * { animation: none; } }
 @media (prefers-reduced-motion: reduce) {

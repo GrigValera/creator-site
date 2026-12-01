@@ -33,7 +33,7 @@ function Stage({ kind, x, y, sequence, label, caption }) {
       </g>
     </g>
     <path d="M0-36v72" className={styles.coinEdge} />
-    <g transform={`translate(${captionX} ${captionY})`} className={styles.stageCaption}>
+    <g transform={`translate(${captionX} ${captionY})`} className={styles.stageCaption} data-stage-caption="">
       <rect width={captionWidth} height="34" rx="5" className={styles.caption} />
       <text x="10" y="22" className={styles.sequence}>{sequence}</text>
       <path d="M32 9v16" className={styles.separator} />
@@ -52,10 +52,6 @@ export function RouteDiagram() {
     <svg className={styles.map} viewBox="0 0 620 490" role="img" aria-label="Задача, решение, запуск: один вход и три возможных пути от решения к запуску.">
       <path d={approach} className={styles.track} />
       {branches.map(({ id, segments }) => <path key={id} d={`M278 208${segments}`} className={styles.branch} />)}
-      <g aria-hidden="true" className={styles.ascentGuide}>
-        <path d="M514 54V274M554 54V274" />
-        <path d="M505 58h58M510 121h48M510 184h48M510 247h48" />
-      </g>
       {branches.map(({ id, segments, length }) => <g key={id} data-branch={id} className={styles.flightVariant} aria-hidden="true"
         style={{
           '--junction': `${100 * entryLength / (entryLength + length)}%`,
@@ -68,11 +64,10 @@ export function RouteDiagram() {
         </g>
       </g>)}
       <Stage kind="task" x={80} y={320} sequence="01" label="Уточняем задачу" caption={[-62, 52, 169]} />
-      <Stage kind="solution" x={278} y={208} sequence="02" label="Собираем решение" caption={[-199, -74, 190]} />
+      <Stage kind="solution" x={278} y={208} sequence="02" label="Собираем решение" caption={[-204, -86, 190]} />
       <Stage kind="launch" x={534} y={320} sequence="03" label="Запускаем продукт" caption={[-217, 48, 185]} />
       <g transform="translate(534 320)" aria-hidden="true">
         <g className={styles.ascent} data-rocket-flight="">
-          <path className={styles.exhaust} d="M0 22V125" />
           <svg x="-24" y="-28" width="48" height="48" viewBox="0 0 24 24" overflow="visible">
             <RouteSymbol kind="launch" active animated />
           </svg>
