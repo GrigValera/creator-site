@@ -9,7 +9,10 @@ export function Hero() {
     <section className={`${layout.bound} ${styles.hero}`} aria-labelledby="headline">
       <div className={styles.copy}>
         <p className={styles.eyebrow}>САЙТЫ · СЕРВИСЫ · АВТОМАТИЗАЦИЯ</p>
-        <h1 id="headline">Сайты и сервисы — <span>от задачи до&nbsp;запуска.</span></h1>
+        <h1 id="headline">
+          <span className={styles.headlineLead}>Сайты и сервисы</span>{' '}
+          <span className={styles.headlineAccent}><span className={styles.headlineDash}>—</span> от задачи до&nbsp;запуска.</span>
+        </h1>
         <p className={styles.intro}>Создаём лендинги, магазины и веб-приложения. Обновляем действующие сайты и связываем нужные сервисы.</p>
         <div className={styles.actions}>
           <Action href="#tasks">Выбрать решение</Action>
