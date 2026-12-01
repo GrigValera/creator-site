@@ -4,7 +4,8 @@ import gearIdle from '../../assets/hero/gear-idle.svg'
 import gearActive from '../../assets/hero/gear-active.svg'
 import rocketIdle from '../../assets/hero/rocket-idle.svg'
 import rocketActive from '../../assets/hero/rocket-active.svg'
-import plane from '../../assets/hero/plane.svg'
+import planeEntry from '../../assets/hero/plane-entry.svg'
+import planeExit from '../../assets/hero/plane-exit.svg'
 import styles from './RouteDiagram.module.css'
 
 const entrance = 'M110 365H230V185H350'
@@ -50,7 +51,8 @@ export function RouteDiagram() {
           <path d={entrance} pathLength="100" className={styles.entryTrail} />
           <path d={exit} pathLength="100" className={styles.exitTrail} />
           <g className={styles.plane} style={{ offsetPath: `path('${path}')` }}>
-            <IconImage href={plane} x={-24} y={-17} width={48} height={34} className={styles.planeImage} />
+            <IconImage href={planeEntry} x={-27} y={-19} width={54} height={38} className={styles.entryPlane} />
+            <IconImage href={planeExit} x={-27} y={-19} width={54} height={38} className={styles.exitPlane} />
           </g>
         </g>)}
       <Stage name="task" x={110} y={365}>

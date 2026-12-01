@@ -15,7 +15,8 @@
 .entryTrail { stroke: var(--color-primary); animation: entryTrace 10s linear infinite; }
 .exitTrail { stroke: var(--color-secondary); animation: exitTrace 10s linear infinite; }
 .plane { offset-distance: 0%; offset-rotate: auto; opacity: 0; animation: flight 10s linear infinite; }
-.planeImage { transform: none; }
+.entryPlane { animation: entryPlaneFace 10s steps(1, end) infinite; }
+.exitPlane { animation: exitPlaneFace 10s steps(1, end) infinite; }
 .stageHalo { fill: none; stroke: #9ad9ad52; stroke-width: 1; }
 .stageDisc { fill: #0b281f; stroke: #9cdbb3; stroke-width: 1.8; }
 .coin { transform-box: fill-box; transform-origin: center; }
@@ -42,6 +43,8 @@
 @keyframes entryTrace { 0%, 5% { stroke-dashoffset: 100; opacity: 0; } 6% { opacity: 1; } 37%, 94% { stroke-dashoffset: 0; opacity: 1; } 99%, 100% { stroke-dashoffset: 0; opacity: 0; } }
 @keyframes exitTrace { 0%, 53% { stroke-dashoffset: 100; opacity: 0; } 54% { opacity: 1; } 85%, 94% { stroke-dashoffset: 0; opacity: 1; } 99%, 100% { stroke-dashoffset: 0; opacity: 0; } }
 @keyframes flight { 0%, 5% { offset-distance: 0%; opacity: 0; } 6% { opacity: 1; } 37% { offset-distance: var(--junction); opacity: 1; } 38%, 53% { offset-distance: var(--junction); opacity: 0; } 54% { offset-distance: var(--junction); opacity: 1; } 85% { offset-distance: 100%; opacity: 1; } 86%, 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes entryPlaneFace { 0%, 53.99% { opacity: 1; } 54%, 100% { opacity: 0; } }
+@keyframes exitPlaneFace { 0%, 53.99% { opacity: 0; } 54%, 100% { opacity: 1; } }
 @keyframes flipTask { 0%, 6% { transform: scaleX(1); } 8% { transform: scaleX(.04); } 10%, 100% { transform: scaleX(1); } }
 @keyframes flipSolution { 0%, 38% { transform: scaleX(1); } 41% { transform: scaleX(.04); } 44%, 100% { transform: scaleX(1); } }
 @keyframes flipLaunch { 0%, 85% { transform: scaleX(1); } 88% { transform: scaleX(.04); } 91%, 100% { transform: scaleX(1); } }
