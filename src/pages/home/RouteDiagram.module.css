@@ -1,7 +1,8 @@
 .diagram {
   position: relative;
   display: grid;
-  align-content: center;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: center;
   min-width: 0;
   padding: var(--space-m) 0 var(--space-m) clamp(1rem, 2vw, 2rem);
   border-left: var(--border-width) solid var(--color-border-on-dark-muted);
@@ -16,6 +17,33 @@
   background-size: 2rem 2rem, 2rem 2rem, 100% 100%, 100% 100%, 100% 100%;
 }
 .map { display: block; width: 100%; height: auto; max-height: max(18rem, calc(100svh - 10rem)); overflow: hidden; }
+.blueprint {
+  fill: none;
+  stroke: var(--color-border-on-dark);
+  stroke-width: 1;
+  opacity: .5;
+}
+.blueprintLayer { opacity: .4; }
+.blueprintPanel { fill: var(--color-surface-dark); }
+.blueprintPulse {
+  stroke: var(--color-secondary);
+  stroke-width: 1.8;
+  stroke-dasharray: 18 100;
+  stroke-dashoffset: 18;
+  opacity: 0;
+  animation: blueprintSweep var(--cycle) linear infinite;
+}
+.blueprint > g:last-child .blueprintPulse { animation-name: blueprintSweepLower; stroke: var(--color-primary); }
+@keyframes blueprintSweep {
+  0%, 10% { stroke-dashoffset: 18; opacity: 0; }
+  15% { opacity: .85; }
+  37%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}
+@keyframes blueprintSweepLower {
+  0%, 51% { stroke-dashoffset: 18; opacity: 0; }
+  57% { opacity: .75; }
+  83%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}
 .label { fill: var(--color-text-on-dark); font: 700 14px var(--font-body); }
 .caption { fill: var(--color-surface-dark); stroke: var(--color-border-on-dark-muted); }
 .sequence { fill: var(--color-secondary); font: 600 12px var(--font-meta); }

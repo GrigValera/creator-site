@@ -46,10 +46,28 @@ function Stage({ kind, x, y, sequence, label, caption }) {
   </g>
 }
 
+function InterfaceBlueprint() {
+  return <g className={styles.blueprint} aria-hidden="true">
+    <g transform="translate(346 8)">
+      <path className={styles.blueprintLayer} d="M18 0h210l14 14v45M11 7h214l10 10v45" />
+      <path className={styles.blueprintPanel} d="M0 15h218l10 10v53H0Z" />
+      <path d="M0 32h228M14 24h27m151 0h20M16 44h69v23H16Zm85 0h47m-47 10h103m-103 10h77" />
+      <path pathLength="100" className={styles.blueprintPulse} d="M0 15h218l10 10v53" />
+    </g>
+    <g transform="translate(28 452)">
+      <path className={styles.blueprintLayer} d="M12-9h202l13 13v41M6-4h205l10 10v41" />
+      <path className={styles.blueprintPanel} d="M0 1h205l10 10v44H0Z" />
+      <path d="M0 15h215M12 8h27m144 0h17M14 24h48v23H14Zm57 0h68v23H71Zm77 0h52v23h-52ZM22 35h31m26 0h52m25 0h36" />
+      <path pathLength="100" className={styles.blueprintPulse} d="M0 55h215V11l-10-10" />
+    </g>
+  </g>
+}
+
 export function RouteDiagram() {
   const [paused, setPaused] = useState(false)
   return <div className={styles.diagram} data-paused={paused}>
-    <svg className={styles.map} viewBox="0 0 620 490" role="img" aria-label="Задача, решение, запуск: один вход и три возможных пути от решения к запуску.">
+    <svg className={styles.map} viewBox="0 0 620 518" role="img" aria-label="Задача, решение, запуск: один вход и три возможных пути от решения к запуску.">
+      <InterfaceBlueprint />
       <path d={approach} className={styles.track} />
       {branches.map(({ id, segments }) => <path key={id} d={`M278 208${segments}`} className={styles.branch} />)}
       {branches.map(({ id, segments, length }) => <g key={id} data-branch={id} className={styles.flightVariant} aria-hidden="true"
