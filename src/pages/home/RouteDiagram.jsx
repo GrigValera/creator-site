@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { PaperPlane } from '../../shared/ui/PaperPlane'
 import { RouteSymbol } from './RouteSymbol'
 import styles from './RouteDiagram.module.css'
@@ -14,23 +14,34 @@ const branches = [
 ]
 
 function Stage({ kind, x, y, sequence, label, caption }) {
+  const captionMask = useId()
   const [captionX, captionY, captionWidth] = caption
-  return <g transform={`translate(${x} ${y})`} className={styles[kind]}>
+  return <g transform={`translate(${x} ${y})`} className={styles[kind]} data-stage={kind}>
     <circle r="46" className={styles.halo} />
-    <circle r="38" className={styles.disc} />
-    <g className={styles.faces}>
-      <svg x="-24" y="-24" width="48" height="48" viewBox="0 0 24 24" className={styles.idle}>
-        <RouteSymbol kind={kind} />
-      </svg>
-      <svg x="-24" y="-24" width="48" height="48" viewBox="0 0 24 24" className={styles.active}>
-        <RouteSymbol kind={kind} active animated />
-      </svg>
+    <g className={styles.coin} data-coin="">
+      <g className={styles.front} data-face="front">
+        <circle r="38" className={styles.disc} />
+        <svg x="-24" y="-24" width="48" height="48" viewBox="0 0 24 24">
+          <RouteSymbol kind={kind} />
+        </svg>
+      </g>
+      <g className={styles.back} data-face="back">
+        <circle r="38" className={styles.disc} />
+        <svg x="-24" y="-24" width="48" height="48" viewBox="0 0 24 24">
+          <RouteSymbol kind={kind === 'launch' ? 'platform' : kind} active animated={kind === 'solution'} />
+        </svg>
+      </g>
     </g>
-    <g transform={`translate(${captionX} ${captionY})`}>
+    <path d="M0-36v72" className={styles.coinEdge} />
+    <g transform={`translate(${captionX} ${captionY})`} className={styles.stageCaption}>
       <rect width={captionWidth} height="34" rx="5" className={styles.caption} />
       <text x="10" y="22" className={styles.sequence}>{sequence}</text>
       <path d="M32 9v16" className={styles.separator} />
-      <text x="42" y="22" className={styles.label}>{label}</text>
+      <clipPath id={captionMask}>
+        <rect x="42" width="0" height="34" className={styles.captionInk}
+          style={{ '--caption-width': `${captionWidth - 46}px`, '--letters': label.length }} data-caption-ink="" />
+      </clipPath>
+      <text x="42" y="22" className={styles.label} clipPath={`url(#${captionMask})`}>{label}</text>
     </g>
   </g>
 }
@@ -41,9 +52,9 @@ export function RouteDiagram() {
     <svg className={styles.map} viewBox="0 0 620 490" role="img" aria-label="Задача, решение, запуск: один вход и три возможных пути от решения к запуску.">
       <path d={approach} className={styles.track} />
       {branches.map(({ id, segments }) => <path key={id} d={`M278 208${segments}`} className={styles.branch} />)}
-      <g className={styles.waypoints} aria-hidden="true">
-        <circle cx="220" cy="208" r="3" /><circle cx="474" cy="96" r="3" />
-        <circle cx="480" cy="320" r="3" /><circle cx="460" cy="430" r="3" />
+      <g aria-hidden="true" className={styles.ascentGuide}>
+        <path d="M514 54V274M554 54V274" />
+        <path d="M505 58h58M510 121h48M510 184h48M510 247h48" />
       </g>
       {branches.map(({ id, segments, length }) => <g key={id} data-branch={id} className={styles.flightVariant} aria-hidden="true"
         style={{
@@ -59,6 +70,14 @@ export function RouteDiagram() {
       <Stage kind="task" x={80} y={320} sequence="01" label="Уточняем задачу" caption={[-62, 52, 169]} />
       <Stage kind="solution" x={278} y={208} sequence="02" label="Собираем решение" caption={[-199, -74, 190]} />
       <Stage kind="launch" x={534} y={320} sequence="03" label="Запускаем продукт" caption={[-217, 48, 185]} />
+      <g transform="translate(534 320)" aria-hidden="true">
+        <g className={styles.ascent} data-rocket-flight="">
+          <path className={styles.exhaust} d="M0 22V125" />
+          <svg x="-24" y="-28" width="48" height="48" viewBox="0 0 24 24" overflow="visible">
+            <RouteSymbol kind="launch" active animated />
+          </svg>
+        </g>
+      </g>
     </svg>
     <button className={styles.motionControl} type="button" onClick={() => setPaused(value => !value)}>
       {paused ? 'Продолжить анимацию' : 'Пауза анимации'}

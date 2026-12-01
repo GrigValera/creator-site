@@ -15,13 +15,21 @@ function Gear({ small = false, active = false, animated = false }) {
 }
 
 export function RouteSymbol({ kind, active = false, animated = false }) {
-  if (kind === 'task') return <g fill="currentColor">
+  if (kind === 'task') return <g stroke="currentColor" strokeLinejoin="round" strokeLinecap="round">
+    <path d="M6.2 3.8h8.1l3.5 3.5v13H6.2z" fill="currentColor" fillOpacity=".09" strokeWidth="1.25" />
+    <path d="M14.3 3.8v3.6h3.5" fill="none" strokeWidth="1.1" />
     {active
-      ? <path d="M10.1 4.1h3.8l-.77 10.65h-2.26z" />
-      : <path d="M6.1 8.13C6.45 5.55 8.64 3.8 12 3.8c3.34 0 5.66 1.97 5.66 4.73 0 2.27-1.28 3.5-3.29 4.75-.87.55-1.14 1.05-1.14 1.77h-3.1c0-1.8.68-2.93 2.25-3.95 1.24-.8 1.92-1.37 1.92-2.4 0-1.13-.92-1.84-2.3-1.84-1.53 0-2.48.62-2.72 1.96Z" />}
-    <path d="M12 17.2 14.05 19.25 12 21.3l-2.05-2.05Z" />
+      ? <path d="m9.3 13.5 1.8 1.8 3.7-4.1" fill="none" strokeWidth="1.65" />
+      : <g fill="none" strokeWidth="1.4">
+        <path d="M10 10.9c.1-1.2 1-1.7 2-1.7 1.15 0 2 .66 2 1.63 0 .95-.63 1.26-1.21 1.62-.52.34-.79.66-.79 1.17" />
+        <path d="M12 15.8h.02" />
+      </g>}
   </g>
   if (kind === 'solution') return <><Gear active={active} animated={animated} /><Gear small active={active} animated={animated} /></>
+  if (kind === 'platform') return <g fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M4.5 15.5h15l-1.5 3h-12zM8 18.5l-1 2m9-2 1 2M9 12.5h6" />
+    <path d="M12 5.5v4m-2-2 2-2 2 2" opacity=".75" />
+  </g>
   return <g fill="none" strokeLinecap="round" strokeLinejoin="round">
     <g className={animated ? styles.liftoff : undefined}>
       <path d="M12 2.4C9.5 4.3 8.3 7.3 8.3 11.4l.55 4.2h6.3l.55-4.2C15.7 7.3 14.5 4.3 12 2.4Z" fill="currentColor" fillOpacity=".13" stroke="currentColor" strokeWidth="1.45" />
