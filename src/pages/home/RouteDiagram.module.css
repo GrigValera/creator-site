@@ -1,63 +1,94 @@
-.diagram { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 1.25rem 0 1.25rem clamp(1.4rem, 3vw, 3rem); border-left: 1px solid #76a98b66; background: radial-gradient(ellipse at 48% 48%, #1b4435 0%, #103025 48%, #0b201a 100%); }
-.diagramHeader { display: flex; justify-content: space-between; gap: 1rem; padding: 0 .55rem; color: #abd2ba; font: 700 .76rem/1.4 'IBM Plex Mono', Consolas, monospace; letter-spacing: .07em; }
+.diagram {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 2.5rem 0 2.5rem clamp(1.5rem, 3vw, 3rem);
+  border-left: 1px solid var(--color-border-on-dark-muted);
+  background: radial-gradient(ellipse at 48% 45%, var(--color-surface-dark-raised), var(--color-surface-dark) 60%, var(--color-background-dark));
+}
+.diagramHeader, .diagramFooter {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--color-text-on-dark-muted);
+  font: 600 .72rem/1.4 var(--font-meta);
+  letter-spacing: .085em;
+}
+.diagramHeader { padding-inline: .5rem 1.5rem; }
+.diagramFooter { align-items: center; justify-content: flex-start; margin: 0; padding: 0 1rem .25rem; }
+.diagramFooter span { width: 2rem; height: 1px; background: var(--color-primary); }
 .map { display: block; width: 100%; height: auto; overflow: visible; }
-.mapIndex { fill: var(--color-primary); font: 700 14px 'IBM Plex Mono', Consolas, monospace; letter-spacing: .04em; }
-.mapTitle { fill: var(--color-text-on-dark); font: 700 25px 'IBM Plex Sans', 'Segoe UI', sans-serif; letter-spacing: -.035em; }
+.mapIndex { fill: var(--color-secondary); font: 600 13px var(--font-meta); letter-spacing: .04em; }
+.mapTitle { fill: var(--color-text-on-dark); font: 700 23px var(--font-body); letter-spacing: -.03em; }
 .entryTrack, .branchTrack, .entryTrail, .exitTrail { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.entryTrack { stroke: #9cd9b0ad; stroke-width: 2.8; }
-.branchTrack { stroke: #a0cbb0a3; stroke-width: 2.1; stroke-dasharray: 5 10; }
-.waypoints circle { fill: #0d3024; stroke: #a6e7bc; stroke-width: 2; }
+.entryTrack { stroke: var(--color-border-on-dark); stroke-width: 2.5; }
+.branchTrack { stroke: var(--color-border-on-dark); stroke-width: 1.8; stroke-dasharray: 2 9; opacity: .9; }
+.waypoints circle { fill: var(--color-surface-dark); stroke: var(--color-secondary); stroke-width: 1.7; }
 .option { opacity: 0; }
-.optiona { animation: optionA 30s steps(1, end) infinite; }
-.optionb { animation: optionB 30s steps(1, end) infinite; }
-.optionc { animation: optionC 30s steps(1, end) infinite; }
-.entryTrail, .exitTrail { stroke-width: 4.5; stroke-dasharray: 100; stroke-dashoffset: 100; }
-.entryTrail { stroke: var(--color-primary); animation: entryTrace 10s linear infinite; }
-.exitTrail { stroke: var(--color-secondary); animation: exitTrace 10s linear infinite; }
-.plane { offset-distance: 0%; offset-rotate: auto; opacity: 0; animation: flight 10s linear infinite; }
-.entryPlane { animation: entryPlaneFace 10s steps(1, end) infinite; }
-.exitPlane { animation: exitPlaneFace 10s steps(1, end) infinite; }
-.stageHalo { fill: none; stroke: #9ad9ad52; stroke-width: 1; }
-.stageDisc { fill: #0b281f; stroke: #9cdbb3; stroke-width: 1.8; }
+.optiona { animation: optionA 36s steps(1,end) infinite; }
+.optionb { animation: optionB 36s steps(1,end) infinite; }
+.optionc { animation: optionC 36s steps(1,end) infinite; }
+.entryTrail, .exitTrail { stroke-width: 4; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.entryTrail { stroke: var(--color-primary); animation: entryTrace 12s linear infinite; }
+.exitTrail { stroke: var(--color-secondary); animation: exitTrace 12s linear infinite; }
+.plane {
+  offset-path: var(--flight-path);
+  offset-distance: 0%;
+  offset-rotate: auto;
+  opacity: 0;
+  color: var(--color-primary);
+  animation: flight 12s linear infinite, planeColor 12s steps(1,end) infinite;
+}
+.stageHalo { fill: none; stroke: var(--color-border-on-dark); stroke-width: 1; }
+.stageDisc { fill: var(--color-surface-dark); stroke: var(--color-secondary); stroke-width: 1.7; }
+.stage { color: var(--color-text-on-dark); }
+.task { color: var(--color-primary); }
+.solution { color: var(--color-secondary); }
+.launch { color: var(--color-text-on-dark); }
 .coin { transform-box: fill-box; transform-origin: center; }
-.task .coin { animation: flipTask 10s ease-in-out infinite; }
-.solution .coin { animation: flipSolution 10s ease-in-out infinite; }
-.launch .coin { animation: flipLaunch 10s ease-in-out infinite; }
-.idleFace { opacity: 1; }
+.task .coin { animation: flipTask 12s ease-in-out infinite; }
+.solution .coin { animation: flipSolution 12s ease-in-out infinite; }
+.launch .coin { animation: flipLaunch 12s ease-in-out infinite; }
 .activeFace { opacity: 0; }
-.task .idleFace { animation: idleTask 10s steps(1,end) infinite; }
-.task .activeFace { animation: activeTask 10s steps(1,end) infinite; }
-.solution .idleFace { animation: idleSolution 10s steps(1,end) infinite; }
-.solution .activeFace { animation: activeSolution 10s steps(1,end) infinite; }
-.launch .idleFace { animation: idleLaunch 10s steps(1,end) infinite; }
-.launch .activeFace { animation: activeLaunch 10s steps(1,end) infinite; }
-.questionMotion { transform-box: fill-box; transform-origin: center; animation: questionWake 10s ease-in-out infinite; }
+.task .idleFace { animation: idleTask 12s steps(1,end) infinite; }
+.task .activeFace { animation: activeTask 12s steps(1,end) infinite; }
+.solution .idleFace { animation: idleSolution 12s steps(1,end) infinite; }
+.solution .activeFace { animation: activeSolution 12s steps(1,end) infinite; }
+.launch .idleFace { animation: idleLaunch 12s steps(1,end) infinite; }
+.launch .activeFace { animation: activeLaunch 12s steps(1,end) infinite; }
+.questionWake { transform-box: fill-box; transform-origin: center; animation: questionWake 12s ease-in-out infinite; }
 .gearForward, .gearReverse { transform-box: fill-box; transform-origin: center; }
-.gearForward { animation: gearForward 10s ease-in-out infinite; }
-.gearReverse { animation: gearReverse 10s ease-in-out infinite; }
-.liftingRocket { animation: liftoff 10s ease-out infinite; }
-.flame { opacity: 0; transform-origin: 575px 390px; animation: exhaust 10s ease-out infinite; }
+.gearForward { animation: gearForward 12s ease-in-out infinite; }
+.gearReverse { animation: gearReverse 12s ease-in-out infinite; }
+.launchBurst { transform-box: fill-box; transform-origin: center; animation: launchBurst 12s ease-out infinite; }
+.confetti { transform-box: fill-box; transform-origin: center; animation: confetti 12s ease-out infinite; }
 @keyframes optionA { 0%, 33.32% { opacity: 1; } 33.34%, 100% { opacity: 0; } }
 @keyframes optionB { 0%, 33.32% { opacity: 0; } 33.34%, 66.65% { opacity: 1; } 66.67%, 100% { opacity: 0; } }
-@keyframes optionC { 0%, 66.65% { opacity: 0; } 66.67%, 99.99% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes entryTrace { 0%, 5% { stroke-dashoffset: 100; opacity: 0; } 6% { opacity: 1; } 37%, 94% { stroke-dashoffset: 0; opacity: 1; } 99%, 100% { stroke-dashoffset: 0; opacity: 0; } }
-@keyframes exitTrace { 0%, 53% { stroke-dashoffset: 100; opacity: 0; } 54% { opacity: 1; } 85%, 94% { stroke-dashoffset: 0; opacity: 1; } 99%, 100% { stroke-dashoffset: 0; opacity: 0; } }
-@keyframes flight { 0%, 5% { offset-distance: 0%; opacity: 0; } 6% { opacity: 1; } 37% { offset-distance: var(--junction); opacity: 1; } 38%, 53% { offset-distance: var(--junction); opacity: 0; } 54% { offset-distance: var(--junction); opacity: 1; } 85% { offset-distance: 100%; opacity: 1; } 86%, 100% { offset-distance: 100%; opacity: 0; } }
-@keyframes entryPlaneFace { 0%, 53.99% { opacity: 1; } 54%, 100% { opacity: 0; } }
-@keyframes exitPlaneFace { 0%, 53.99% { opacity: 0; } 54%, 100% { opacity: 1; } }
-@keyframes flipTask { 0%, 6% { transform: scaleX(1); } 8% { transform: scaleX(.04); } 10%, 100% { transform: scaleX(1); } }
-@keyframes flipSolution { 0%, 38% { transform: scaleX(1); } 41% { transform: scaleX(.04); } 44%, 100% { transform: scaleX(1); } }
-@keyframes flipLaunch { 0%, 85% { transform: scaleX(1); } 88% { transform: scaleX(.04); } 91%, 100% { transform: scaleX(1); } }
+@keyframes optionC { 0%, 66.65% { opacity: 0; } 66.67%, 100% { opacity: 1; } }
+@keyframes entryTrace { 0%, 5% { stroke-dashoffset: 100; opacity: 0; } 6% { opacity: 1; } 38%, 90% { stroke-dashoffset: 0; opacity: 1; } 100% { opacity: 0; } }
+@keyframes exitTrace { 0%, 53% { stroke-dashoffset: 100; opacity: 0; } 54% { opacity: 1; } 85%, 92% { stroke-dashoffset: 0; opacity: 1; } 100% { opacity: 0; } }
+@keyframes flight { 0%, 5% { offset-distance: 0%; opacity: 0; } 6% { opacity: 1; } 38% { offset-distance: var(--junction); opacity: 1; } 39%, 53% { offset-distance: var(--junction); opacity: 0; } 54% { offset-distance: var(--junction); opacity: 1; } 85% { offset-distance: 100%; opacity: 1; } 86%, 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes planeColor { 0%, 53.99% { color: var(--color-primary); } 54%, 100% { color: var(--color-secondary); } }
+@keyframes flipTask { 0%, 6% { transform: scaleX(1); } 8% { transform: scaleX(.08); } 10%, 100% { transform: scaleX(1); } }
+@keyframes flipSolution { 0%, 38% { transform: scaleX(1); } 41% { transform: scaleX(.08); } 44%, 100% { transform: scaleX(1); } }
+@keyframes flipLaunch { 0%, 85% { transform: scaleX(1); } 88% { transform: scaleX(.08); } 91%, 100% { transform: scaleX(1); } }
 @keyframes idleTask { 0%, 7.99%, 38%, 100% { opacity: 1; } 8%, 37.99% { opacity: 0; } }
 @keyframes activeTask { 0%, 7.99%, 38%, 100% { opacity: 0; } 8%, 37.99% { opacity: 1; } }
-@keyframes idleSolution { 0%, 40.99%, 62%, 100% { opacity: 1; } 41%, 61.99% { opacity: 0; } }
-@keyframes activeSolution { 0%, 40.99%, 62%, 100% { opacity: 0; } 41%, 61.99% { opacity: 1; } }
+@keyframes idleSolution { 0%, 40.99%, 63%, 100% { opacity: 1; } 41%, 62.99% { opacity: 0; } }
+@keyframes activeSolution { 0%, 40.99%, 63%, 100% { opacity: 0; } 41%, 62.99% { opacity: 1; } }
 @keyframes idleLaunch { 0%, 87.99% { opacity: 1; } 88%, 100% { opacity: 0; } }
 @keyframes activeLaunch { 0%, 87.99% { opacity: 0; } 88%, 100% { opacity: 1; } }
-@keyframes gearForward { 0%, 43% { transform: rotate(0); } 53%, 100% { transform: rotate(360deg); } }
-@keyframes gearReverse { 0%, 43% { transform: rotate(0); } 53%, 100% { transform: rotate(-360deg); } }
-@keyframes questionWake { 0%, 8% { transform: translateY(0); } 10% { transform: translateY(-4px); } 12%, 100% { transform: translateY(0); } }
-@keyframes liftoff { 0%, 89% { transform: translateY(0); opacity: 1; } 95% { transform: translateY(-24px); opacity: 1; } 100% { transform: translateY(-67px); opacity: 0; } }
-@keyframes exhaust { 0%, 89% { opacity: 0; transform: scaleY(.25); } 92% { opacity: 1; transform: scaleY(1); } 96% { opacity: 1; transform: scaleY(1.3); } 99%, 100% { opacity: 0; transform: scaleY(.5); } }
+@keyframes gearForward { 0%, 42% { transform: rotate(0); } 54%, 100% { transform: rotate(360deg); } }
+@keyframes gearReverse { 0%, 42% { transform: rotate(0); } 54%, 100% { transform: rotate(-360deg); } }
+@keyframes questionWake { 0%, 8% { transform: translateY(0); } 10% { transform: translateY(-3px); } 12%, 100% { transform: translateY(0); } }
+@keyframes launchBurst { 0%, 88% { transform: scale(.85); opacity: .7; } 91% { transform: scale(1.18); opacity: 1; } 96%, 100% { transform: scale(1); opacity: 1; } }
+@keyframes confetti { 0%, 88% { opacity: 0; transform: scale(.5); } 91% { opacity: 1; transform: scale(1); } 100% { opacity: .35; transform: scale(1.45); } }
 @media (max-width: 60rem) { .diagram { display: none; } .diagram * { animation: none !important; } }
-@media (prefers-reduced-motion: reduce) { .diagram * { animation: none !important; } .option { opacity: 0; } .optiona { opacity: 1; } .entryTrail, .exitTrail, .plane { opacity: 0; } .idleFace { opacity: 1 !important; } .activeFace { opacity: 0 !important; } }
+@media (prefers-reduced-motion: reduce) {
+  .diagram * { animation: none !important; }
+  .option { opacity: 0 !important; }
+  .entryTrail, .exitTrail, .plane { opacity: 0 !important; }
+  .idleFace { opacity: 1 !important; }
+  .activeFace { opacity: 0 !important; }
+}

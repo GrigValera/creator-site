@@ -1,92 +1,94 @@
-import questionIdle from '../../assets/hero/question-idle.svg'
-import questionActive from '../../assets/hero/question-active.svg'
-import gearIdle from '../../assets/hero/gear-idle.svg'
-import gearActive from '../../assets/hero/gear-active.svg'
-import rocketIdle from '../../assets/hero/rocket-idle.svg'
-import rocketActive from '../../assets/hero/rocket-active.svg'
-import planeEntry from '../../assets/hero/plane-entry.svg'
-import planeExit from '../../assets/hero/plane-exit.svg'
 import styles from './RouteDiagram.module.css'
 
-const entrance = 'M110 365H230V185H350'
-const variants = [
-  { id: 'a', path: `${entrance}H455V90H575V325`, exit: 'M350 185H455V90H575V325', junction: 43.077 },
-  { id: 'b', path: `${entrance}H470V365H535`, exit: 'M350 185H470V365H535', junction: 53.503 },
-  { id: 'c', path: `${entrance}V445H575V405`, exit: 'M350 185V445H575V405', junction: 44.444 },
+// One shared approach and three forward exits. The selected exit changes once per cycle.
+const approach = 'M112 422H202V342H328V244'
+const exits = [
+  { id: 'a', path: 'M328 244H414V148H562V418', full: `${approach}H414V148H562V418`, junction: '39%' },
+  { id: 'b', path: 'M328 244H460V340H562V418', full: `${approach}H460V340H562V418`, junction: '50%' },
+  { id: 'c', path: 'M328 244V350H474V418H562', full: `${approach}V350H474V418H562`, junction: '50%' },
 ]
 
-function IconImage({ href, x, y, width = 72, height = width, className }) {
-  return <image href={href} x={x} y={y} width={width} height={height} className={className} />
-}
-
-function Stage({ name, x, y, children }) {
-  return <g className={`${styles.stage} ${styles[name]}`}>
-    <circle cx={x} cy={y} r="43" className={styles.stageHalo} />
-    <g className={styles.coin}>
-      <circle cx={x} cy={y} r="37" className={styles.stageDisc} />
-      {children}
+function Gear({ x, y, small = false, active = false }) {
+  const radius = small ? 13 : 18
+  const points = Array.from({ length: 32 }, (_, index) => {
+    const angle = -Math.PI / 2 + index * Math.PI / 16
+    const r = index % 4 < 2 ? radius : radius - 4
+    return `${index ? 'L' : 'M'}${(Math.cos(angle) * r).toFixed(2)} ${(Math.sin(angle) * r).toFixed(2)}`
+  }).join(' ') + 'Z'
+  return <g transform={`translate(${x} ${y})`}>
+    <g className={active ? small ? styles.gearReverse : styles.gearForward : undefined}>
+      <path d={points} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+      <circle r={small ? 4 : 5.5} fill="none" stroke="currentColor" strokeWidth="2.5" />
     </g>
   </g>
 }
 
-export function RouteDiagram() {
-  return <div className={styles.diagram} aria-hidden="true">
-    <div className={styles.diagramHeader}><span>КАК МЫ РАБОТАЕМ</span><span>ОДИН ВХОД · НЕСКОЛЬКО ПУТЕЙ</span></div>
-    <svg className={styles.map} viewBox="0 0 700 540" focusable="false">
-      <defs>
-        <pattern id="hero-route-grid" width="44" height="44" patternUnits="userSpaceOnUse">
-          <path d="M44 0H0V44" fill="none" stroke="#9FCFB2" strokeWidth="1" opacity=".15" />
-        </pattern>
-      </defs>
-      <rect width="700" height="540" fill="url(#hero-route-grid)" />
-      <path d={entrance} className={styles.entryTrack} />
-      {variants.map(({ id, exit }) => <path key={`track-${id}`} d={exit} className={styles.branchTrack} />)}
-      <g className={styles.waypoints}>
-        <circle cx="230" cy="365" r="4" /><circle cx="455" cy="90" r="4" />
-        <circle cx="470" cy="365" r="4" /><circle cx="350" cy="445" r="4" />
+function Question({ active = false }) {
+  return <g className={active ? styles.questionWake : undefined} fill="none" stroke="currentColor" strokeLinecap="round">
+    <path d="M-16-10c0-11 7-18 17-18 10 0 17 6 17 15 0 8-5 12-12 17-5 4-6 7-6 12" strokeWidth="5" />
+    <circle cy="29" r="3.5" fill="currentColor" stroke="none" />
+    <path d="M-30-25l-5-6m63 7 5-6M-31 13l-7 4" strokeWidth="2.2" opacity=".7" />
+  </g>
+}
+
+function Launch({ active = false }) {
+  return <g className={active ? styles.launchBurst : undefined} fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M0-28v15M0 11v17M-28 0h15M13 0h15M-20-20l10 10m20 20 10 10m0-40L10-10m-20 20-10 10" strokeWidth="2.6" />
+    <path d="M0-12 3-3l9 3-9 3-3 9-3-9-9-3 9-3Z" fill="currentColor" stroke="none" />
+    {active && <g className={styles.confetti} stroke="none" fill="currentColor">
+      <circle cx="-29" cy="-29" r="2.5" /><circle cx="29" cy="-24" r="2" />
+      <circle cx="-32" cy="24" r="2" /><path d="m30 25 4-2 2 4-4 2Z" />
+      <path d="m-12-36 5-2 2 5-5 2Zm25 68 5-2 2 5-5 2Z" />
+    </g>}
+  </g>
+}
+
+function Stage({ kind, x, y, children, activeChildren }) {
+  return <g className={`${styles.stage} ${styles[kind]}`}>
+    <circle cx={x} cy={y} r="49" className={styles.stageHalo} />
+    <g className={styles.coin}>
+      <circle cx={x} cy={y} r="43" className={styles.stageDisc} />
+      <g transform={`translate(${x} ${y})`}>
+        <g className={styles.idleFace}>{children}</g>
+        <g className={styles.activeFace}>{activeChildren}</g>
       </g>
-      {variants.map(({ id, path, exit, junction }) =>
-        <g key={id} className={`${styles.option} ${styles[`option${id}`]}`}
-          style={{ '--junction': `${junction}%` }}>
-          <path d={entrance} pathLength="100" className={styles.entryTrail} />
-          <path d={exit} pathLength="100" className={styles.exitTrail} />
-          <g className={styles.plane} style={{ offsetPath: `path('${path}')` }}>
-            <IconImage href={planeEntry} x={-27} y={-19} width={54} height={38} className={styles.entryPlane} />
-            <IconImage href={planeExit} x={-27} y={-19} width={54} height={38} className={styles.exitPlane} />
-          </g>
-        </g>)}
-      <Stage name="task" x={110} y={365}>
-        <IconImage href={questionIdle} x={74} y={329} className={styles.idleFace} />
-        <g className={styles.activeFace}><IconImage href={questionActive} x={74} y={329} className={styles.questionMotion} /></g>
-      </Stage>
-      <Stage name="solution" x={350} y={185}>
-        <g className={styles.idleFace}>
-          <IconImage href={gearIdle} x={320} y={175} width={36} className={styles.gearLarge} />
-          <IconImage href={gearIdle} x={350} y={161} width={28} className={styles.gearSmall} />
-        </g>
-        <g className={styles.activeFace}>
-          <IconImage href={gearActive} x={320} y={175} width={36} className={`${styles.gearLarge} ${styles.gearForward}`} />
-          <IconImage href={gearActive} x={350} y={161} width={28} className={`${styles.gearSmall} ${styles.gearReverse}`} />
-        </g>
-      </Stage>
-      <Stage name="launch" x={575} y={365}>
-        <IconImage href={rocketIdle} x={539} y={329} className={styles.idleFace} />
-        <g className={styles.activeFace}>
-          <g className={styles.flame}>
-            <path d="M575 390c-9 11-10 22 0 34 10-12 9-23 0-34Z" fill="#FFB26F" />
-            <path d="M575 400c-4 6-4 13 0 19 4-6 4-13 0-19Z" fill="#FFF0BF" />
-          </g>
-          <IconImage href={rocketActive} x={539} y={329} className={styles.liftingRocket} />
-        </g>
-      </Stage>
+    </g>
+  </g>
+}
+
+function PaperPlane() {
+  return <g className={styles.planeShape}>
+    <path d="M-19-12 22 0-19 12-8 1Z" fill="currentColor" />
+    <path d="M-8 1 22 0-3 6" fill="none" stroke="#17362d" strokeWidth="1.6" strokeLinejoin="round" />
+  </g>
+}
+
+export function RouteDiagram() {
+  return <div className={styles.diagram} role="img" aria-label="Задача поступает в решение. После работы бумажный самолётик летит одним из трёх разных путей к запуску.">
+    <div className={styles.diagramHeader}><span>ОТ ЗАПРОСА ДО РАБОЧЕГО ПРОДУКТА</span><span>01 — 03</span></div>
+    <svg className={styles.map} viewBox="0 0 680 600" focusable="false" aria-hidden="true">
+      <path d={approach} className={styles.entryTrack} />
+      {exits.map(({ id, path }) => <path key={id} d={path} className={styles.branchTrack} />)}
+      <g className={styles.waypoints}><circle cx="202" cy="342" r="3" /><circle cx="414" cy="148" r="3" /><circle cx="460" cy="340" r="3" /><circle cx="474" cy="418" r="3" /></g>
+      {exits.map(({ id, path, full, junction }) => <g key={id} className={`${styles.option} ${styles[`option${id}`]}`} style={{ '--junction': junction, '--flight-path': `path('${full}')` }}>
+        <path d={approach} pathLength="100" className={styles.entryTrail} />
+        <path d={path} pathLength="100" className={styles.exitTrail} />
+        <g className={styles.plane}><PaperPlane /></g>
+      </g>)}
+      <Stage kind="task" x={112} y={422} children={<Question />} activeChildren={<Question active />} />
+      <Stage kind="solution" x={328} y={244}
+        children={<g className={styles.gears}><Gear x={-10} y={8} /><Gear x={17} y={-14} small /></g>}
+        activeChildren={<g className={styles.gears}><Gear x={-10} y={8} active /><Gear x={17} y={-14} small active /></g>} />
+      <Stage kind="launch" x={562} y={418} children={<Launch />} activeChildren={<Launch active />} />
       <g className={styles.mapLabels}>
-        <text x="56" y="440" className={styles.mapIndex}>01 / ЗАДАЧА</text>
-        <text x="56" y="469" className={styles.mapTitle}>Выяснить</text>
-        <text x="292" y="72" className={styles.mapIndex}>02 / РЕШЕНИЕ</text>
-        <text x="292" y="104" className={styles.mapTitle}>Собрать</text>
-        <text x="516" y="440" className={styles.mapIndex}>03 / ЗАПУСК</text>
-        <text x="516" y="469" className={styles.mapTitle}>Проверить</text>
+        <text x="55" y="508" className={styles.mapIndex}>01 / ЗАДАЧА</text>
+        <text x="55" y="539" className={styles.mapTitle}>Разбираемся</text>
+        <text x="266" y="107" className={styles.mapIndex}>02 / РЕШЕНИЕ</text>
+        <text x="266" y="138" className={styles.mapTitle}>Создаём</text>
+        <text x="505" y="508" className={styles.mapIndex}>03 / ЗАПУСК</text>
+        <text x="505" y="539" className={styles.mapTitle}>Проверяем</text>
       </g>
     </svg>
+    <p className={styles.diagramFooter}>Один запрос <span /> разные способы воплощения</p>
   </div>
 }
