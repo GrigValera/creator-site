@@ -1,6 +1,7 @@
 import { Section, SectionIntro } from '../../shared/layout/Section'
 import layout from '../../shared/layout/Section.module.css'
 import { solutions, services } from './offerContent'
+import { FormatVisual } from './FormatVisual'
 import styles from './Offers.module.css'
 
 export function Solutions({ onSelect }) {
@@ -8,6 +9,7 @@ export function Solutions({ onSelect }) {
     <SectionIntro titleId="solutions-title" label="Запуск с нуля" title="Готовые форматы для старта" />
     <div className={styles.three}>
       {solutions.map((item, index) => <article className={styles.card} data-solution={item.id} key={item.id}>
+        <FormatVisual type={item.id} />
         <span className={styles.index} aria-hidden="true">0{index + 1}</span>
         <p className={styles.cardType}>{item.type}</p>
         <h3>{item.title}</h3><p>{item.text}</p>

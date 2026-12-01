@@ -1,16 +1,19 @@
-.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: var(--space-m); }
+.three { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: var(--space-m); }
 .card { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; min-height: 26rem; padding: clamp(1.5rem, 2.4vw, 2.35rem); border: var(--border-width) solid var(--color-border); background: var(--color-surface); transition: transform var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal) var(--ease-out); }
 .card:hover, .card:focus-within { transform: translateY(-3px); box-shadow: var(--shadow-raised); }
-.card:first-child { background: var(--color-surface-dark); border-color: var(--color-surface-dark); color: var(--color-text-on-dark); }
+.card:first-child { grid-row: span 2; min-height: 0; background: var(--color-surface-dark); border-color: var(--color-surface-dark); color: var(--color-text-on-dark); }
+.card:first-child [data-type='landing'] { display: flex; flex: 1 1 auto; align-items: center; min-height: 24rem; }
 .card:first-child :focus-visible { outline-color: var(--color-primary); }
 .card:nth-child(2) { background: color-mix(in srgb, var(--color-primary) 27%, var(--color-surface)); border-color: var(--color-primary); }
 .index { font: var(--weight-bold) clamp(2.4rem, 3.4vw, 3.4rem)/1 var(--font-display); letter-spacing: -.065em; color: var(--color-success); }
 .card:first-child .index { color: var(--color-secondary); }
 .cardType { margin-top: var(--space-2xl); color: var(--color-success); font: var(--weight-bold) var(--font-size-caption)/1.4 var(--font-meta); letter-spacing: .07em; text-transform: uppercase; }
 .card:first-child .cardType { color: var(--color-secondary); }
+.card:first-child .cardType { margin-top: var(--space-m); }
 .card h3 { margin-top: var(--space-s); font-family: var(--font-display); font-size: clamp(1.85rem, 2.35vw, 2.55rem); line-height: 1.08; letter-spacing: -.05em; }
 .card > p:not(.cardType) { margin-top: var(--space-m); color: var(--color-text-muted); font-size: 1.03rem; line-height: 1.5; }
 .card:first-child > p:not(.cardType) { color: var(--color-text-on-dark-muted); }
+.card:first-child h3 { max-width: 11ch; font-size: clamp(3.3rem, 4.2vw, 5.1rem); }
 .details { width: 100%; margin-top: var(--space-xl); padding-block: var(--space-m); border-top: var(--border-width) solid var(--color-border-strong); border-bottom: var(--border-width) solid var(--color-border-strong); }
 .card:first-child .details { border-color: var(--color-border-on-dark); }
 .details summary { display: flex; justify-content: space-between; align-items: center; gap: var(--space-m); font-weight: var(--weight-bold); list-style: none; }
@@ -22,6 +25,7 @@
 .features { display: grid; gap: var(--space-xs); margin: 0; padding: var(--space-m) 0 0 1.2rem; font-size: .95rem; line-height: 1.5; }
 .cardEstimate { margin-top: auto; padding-top: var(--space-xl); }
 .card:first-child .cardEstimate a { color: var(--color-text-on-dark); text-decoration-color: var(--color-secondary); }
+.card:first-child .cardEstimate { margin-top: var(--space-m); }
 .serviceGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-2xl); border-top: var(--border-width) solid var(--color-text-primary); }
 .serviceCard { display: grid; grid-template-columns: 3rem minmax(0, 1fr); align-content: start; gap: var(--space-s) var(--space-l); min-width: 0; min-height: 13rem; padding: var(--space-xl) 0; border-bottom: var(--border-width) solid var(--color-border-strong); }
 .serviceIndex { grid-row: 1 / 4; color: var(--color-success); font: var(--weight-bold) var(--font-size-small)/1.4 var(--font-meta); }
@@ -32,11 +36,16 @@
   .three { gap: var(--space-s); }
   .card { padding: var(--space-l); }
   .card h3 { font-size: 1.8rem; }
+  .card:first-child h3 { font-size: clamp(2.5rem, 4vw, 3.6rem); }
 }
 @media (max-width: 47rem) {
   .three, .serviceGrid { grid-template-columns: minmax(0, 1fr); }
-  .card { min-height: 0; }
+  .card, .card:first-child { min-height: 0; }
+  .card:first-child { grid-row: auto; }
+  .card:first-child [data-type='landing'] { min-height: 0; }
+  .card:first-child h3 { font-size: 2.5rem; }
   .cardType { margin-top: var(--space-xl); }
+  .card:first-child .cardType { margin-top: var(--space-2xl); }
   .cardEstimate { padding-top: var(--space-xl); }
   .serviceCard { min-height: 0; grid-template-columns: 2.5rem minmax(0, 1fr); padding-block: var(--space-l); }
 }
