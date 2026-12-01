@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client'
 import { Action } from '../shared/ui/Action'
 import { Icon } from '../shared/ui/Icon'
 import { TextField } from '../shared/ui/TextField'
+import { FormatVisual } from '../pages/home/FormatVisual'
 import questionIdle from '../assets/hero/question-idle.svg'
 import questionActive from '../assets/hero/question-active.svg'
 import gearIdle from '../assets/hero/gear-idle.svg'
@@ -17,6 +18,8 @@ const colors = [
   ['Тёмный фон', '--color-background-dark'], ['Тёмная поверхность', '--color-surface-dark'],
   ['Основной текст', '--color-text-primary'], ['Приглушённый текст', '--color-text-muted'],
   ['Граница', '--color-border'], ['Ошибка', '--color-danger'], ['Успех', '--color-success'],
+  ['Графика: чернила', '--color-illustration-ink'], ['Графика: лист', '--color-illustration-leaf'],
+  ['Графика: мягкая заливка', '--color-illustration-soft'],
 ]
 const icons = ['menu', 'close', 'plus', 'check']
 const stageSigns = [
@@ -59,7 +62,7 @@ function Styleguide() {
     </section>
 
     <section>
-      <Title number="03" title="Типографика и ритм" description="IBM Plex Sans для чтения, Unbounded для крупных заголовков. Базовый шаг отступов — 8 px; малый шаг — 4 px." />
+      <Title number="03" title="Типографика и ритм" description="IBM Plex Sans для текста и заголовков, Unbounded — для фирменного слова. Базовый шаг отступов — 8 px; малый шаг — 4 px." />
       <div className={styles.typeGrid}>{type.map(([name, sample, token]) => <div key={name}><code>{name} · {token}</code><p className={name.startsWith('h') ? styles.display : ''} style={{ fontSize: `var(${token})` }}>{sample}</p></div>)}</div>
       <div className={styles.spaceRow}>{['2xs','xs','s','m','l','xl','2xl','3xl','4xl'].map(name => <div key={name}><span style={{ width: `var(--space-${name})` }} /><code>{name}</code></div>)}</div>
     </section>
@@ -101,6 +104,14 @@ function Styleguide() {
       <Title number="08" title="Знаки маршрута" description="Спокойная и активная грани показаны рядом без движения и свечения. На главной две сцепленные шестерёнки собираются из одного элемента набора." />
       <div className={styles.stageSigns}>{stageSigns.map(([name, idle, active]) => <article key={name}><h3>{name}</h3><div><span><img src={idle} alt={`${name}: спокойная грань`} /><small>Ожидание</small></span><span><img src={active} alt={`${name}: активная грань`} /><small>Прибытие</small></span></div></article>)}</div>
       <p className={styles.usage}>Знак запуска показывает площадку в ожидании и ракету после прибытия. Это предметный вариант для ревью, а не утверждённый фирменный знак.</p>
+    </section>
+    <section>
+      <Title number="09" title="Графика форматов" description="Три самостоятельные схемы показывают различие одностраничного сайта, каталога и сайта услуг. Это иллюстрации формата, а не примеры завершённых работ." />
+      <div className={styles.visuals}>
+        <div><FormatVisual type="landing" /><strong>Одна страница и одно действие</strong></div>
+        <div><FormatVisual type="shop" /><strong>Каталог и заказ</strong></div>
+        <div><FormatVisual type="services" /><strong>Страницы направлений</strong></div>
+      </div>
     </section>
     <footer className={styles.footer}>Источник переменных — <code>src/styles/tokens.css</code>. Правила и инвентарь прототипа хранятся в локальной документации проекта.</footer>
   </main>
