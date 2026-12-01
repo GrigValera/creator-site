@@ -30,7 +30,7 @@ function Stage({ name, x, y, children }) {
 
 export function RouteDiagram() {
   return <div className={styles.diagram} aria-hidden="true">
-    <div className={styles.diagramHeader}><span>ОТ ЗАДАЧИ К ЗАПУСКУ</span><span>01 — 03</span></div>
+    <div className={styles.diagramHeader}><span>КАК МЫ РАБОТАЕМ</span><span>ОДИН ВХОД · НЕСКОЛЬКО ПУТЕЙ</span></div>
     <svg className={styles.map} viewBox="0 0 700 540" focusable="false">
       <defs>
         <pattern id="hero-route-grid" width="44" height="44" patternUnits="userSpaceOnUse">
@@ -55,7 +55,7 @@ export function RouteDiagram() {
         </g>)}
       <Stage name="task" x={110} y={365}>
         <IconImage href={questionIdle} x={74} y={329} className={styles.idleFace} />
-        <IconImage href={questionActive} x={74} y={329} className={styles.activeFace} />
+        <g className={styles.activeFace}><IconImage href={questionActive} x={74} y={329} className={styles.questionMotion} /></g>
       </Stage>
       <Stage name="solution" x={350} y={185}>
         <g className={styles.idleFace}>
@@ -77,11 +77,14 @@ export function RouteDiagram() {
           <IconImage href={rocketActive} x={539} y={329} className={styles.liftingRocket} />
         </g>
       </Stage>
+      <g className={styles.mapLabels}>
+        <text x="56" y="440" className={styles.mapIndex}>01 / ЗАДАЧА</text>
+        <text x="56" y="469" className={styles.mapTitle}>Выяснить</text>
+        <text x="292" y="72" className={styles.mapIndex}>02 / РЕШЕНИЕ</text>
+        <text x="292" y="104" className={styles.mapTitle}>Собрать</text>
+        <text x="516" y="440" className={styles.mapIndex}>03 / ЗАПУСК</text>
+        <text x="516" y="469" className={styles.mapTitle}>Проверить</text>
+      </g>
     </svg>
-    <ol className={styles.labels}>
-      <li><span>01 / ЗАДАЧА</span><strong>Понять запрос</strong></li>
-      <li><span>02 / РЕШЕНИЕ</span><strong>Собрать путь</strong></li>
-      <li><span>03 / ЗАПУСК</span><strong>Проверить результат</strong></li>
-    </ol>
   </div>
 }
