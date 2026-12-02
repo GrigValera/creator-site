@@ -1,3 +1,5 @@
+import { FormatCard } from '../pages/home/Offers'
+import { solutions } from '../pages/home/offerContent'
 import { RouteSymbol } from '../pages/home/RouteSymbol'
 import { createRoot } from 'react-dom/client'
 import { Action } from '../shared/ui/Action'
@@ -86,9 +88,11 @@ function Styleguide() {
     </section>
 
     <section>
-      <Title number="06" title="Карточки, подписи и пиктограммы" description="Карточка группирует одну задачу и одно действие. Интерфейсные SVG используют сетку 24 × 24 и обводку 1,8 px." />
-      <div className={styles.cardGrid}><article className={styles.card}><span className={styles.badge}>ФОРМАТ 01</span><h3>Продающий лендинг</h3><p>Короткое предложение и понятный переход к заявке.</p><a href="./index.html#solutions">Посмотреть состав ↗</a></article>
-      <article className={styles.card}><span className={styles.badge}>ПРОЦЕСС 02</span><h3>Веб-приложение</h3><p>Сценарии работы, данные и удобный интерфейс.</p><a href="./index.html#services">Узнать об услуге ↗</a></article></div>
+      <Title number="06" title="Карточки, подписи и пиктограммы" description="Карточка группирует одну задачу и одно действие. Интерфейсные SVG используют сетку 24 × 24 и обводку 1,65 px." />
+      <div className={styles.cardGrid}>
+        <FormatCard item={solutions[0]} href="./index.html#solutions" />
+        <article className={styles.card}><h3>Веб-приложение</h3><p>Сценарии работы, данные и удобный интерфейс.</p><a href="./index.html#services">Узнать об услуге</a></article>
+      </div>
       <div className={styles.icons}>{icons.map(name => <div key={name}><Icon name={name} /><code>{name}.svg</code></div>)}</div>
       <p className={styles.usage}>Сюжетные знаки маршрута — отдельный набор. Не смешиваем их с интерфейсными пиктограммами и не заменяем случайными символами.</p>
     </section>
