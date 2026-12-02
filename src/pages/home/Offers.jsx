@@ -2,29 +2,46 @@ import { Section, SectionIntro } from '../../shared/layout/Section'
 import layout from '../../shared/layout/Section.module.css'
 import { solutions, services } from './offerContent'
 import { FormatVisual } from './FormatVisual'
+import { Action } from '../../shared/ui/Action'
+import { Icon } from '../../shared/ui/Icon'
 import styles from './Offers.module.css'
 
-export function Solutions({ onSelect }) {
-  return <Section id="solutions" titleId="solutions-title">
-    <SectionIntro titleId="solutions-title" label="Запуск с нуля" title="Готовые форматы для старта" />
-    <div className={styles.three}>
-      {solutions.map((item, index) => <article className={styles.card} data-solution={item.id} key={item.id}>
-        <FormatVisual type={item.id} />
-        <span className={styles.index} aria-hidden="true">0{index + 1}</span>
-        <p className={styles.cardType}>{item.type}</p>
-        <h3>{item.title}</h3><p>{item.text}</p>
-        <details className={styles.details}>
-          <summary>Что входит в базу <span aria-hidden="true">+</span></summary>
+export function FormatCard({ item, href = '#estimate', onSelect }) {
+  return <article className={styles.card} data-solution={item.id}>
+    <FormatVisual type={item.id} />
+    <div className={styles.cardBody}>
+      <h3>{item.title}</h3>
+      <dl className={styles.comparison}>
+        <div><dt>Кому подходит</dt><dd>{item.audience}</dd></div>
+        <div><dt>Что получите</dt><dd>{item.summary}</dd></div>
+      </dl>
+      <details className={styles.details}>
+        <summary>
+          Полный состав
+          <Icon name="plus" size={20} />
+          <span className={layout.visuallyHidden}> — {item.title}</span>
+        </summary>
+        <div className={styles.detailsBody}>
+          <p><strong>Входит в базу</strong></p>
           <ul className={styles.features}>{item.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
-          {item.materials && <p><strong>От вас:</strong> {item.materials}</p>}
-          {item.additions && <p><strong>Отдельно:</strong> {item.additions}</p>}
-        </details>
-        <div className={styles.cardEstimate}>
-          <a href="#estimate" className={layout.actionLink} onClick={() => onSelect('new', item.id)}>
-            Подобрать состав<span className={layout.visuallyHidden}> — {item.title.toLowerCase()}</span>
-          </a>
+          <p><strong>Обсуждаем отдельно</strong><br />{item.additions}</p>
+          <p><strong>Что нужно от вас</strong><br />{item.materials}</p>
         </div>
-      </article>)}
+      </details>
+      <Action href={href} variant="outline" className={styles.cardAction} onClick={onSelect}>
+        Подобрать состав<span className={layout.visuallyHidden}> — {item.title}</span>
+      </Action>
+    </div>
+  </article>
+}
+
+export function Solutions({ onSelect }) {
+  return <Section id="solutions" titleId="solutions-title" className={styles.formatsSection}>
+    <SectionIntro titleId="solutions-title" label="Запуск с нуля" title="Готовые форматы">
+      Сравните, что войдёт в первую версию сайта. Состав уточним под вашу задачу.
+    </SectionIntro>
+    <div className={styles.formatGrid}>
+      {solutions.map(item => <FormatCard key={item.id} item={item} onSelect={() => onSelect('new', item.id)} />)}
     </div>
   </Section>
 }
