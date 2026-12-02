@@ -15,7 +15,7 @@ export function InquiryForm({ brief, onRemoveBrief }) {
       <button type="button" className={styles.remove} disabled={pending} onClick={() => {
         onRemoveBrief()
         contact.current?.focus({ preventScroll: true })
-      }}>Убрать расчёт</button>
+      }}>Убрать состав</button>
     </div>}
     <label htmlFor="contact-info">Как с вами связаться?</label>
     <TextField ref={contact} id="contact-info" name="contact" required minLength={3} maxLength={180} placeholder="Почта, телефон или Telegram"
