@@ -1,5 +1,2 @@
-.visual { width: 100%; margin: 0 0 var(--space-xl); padding: clamp(.75rem, 2vw, 1.4rem); overflow: hidden; background: var(--color-surface-muted); }
-.visual[data-type='landing'] { background: var(--color-illustration-ink); }
-.visual[data-type='shop'] { background: var(--color-illustration-soft); }
-.visual[data-type='services'] { background: var(--color-surface-muted); }
+.visual { width: 100%; margin: 0 0 var(--space-xl); padding: clamp(.75rem, 2vw, 1.4rem); overflow: hidden; background: var(--color-illustration-ink); }
 .visual svg { display: block; width: 100%; height: auto; }

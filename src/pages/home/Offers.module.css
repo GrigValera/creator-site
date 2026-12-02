@@ -1,13 +1,14 @@
-section[id].formatsSection { padding-block: clamp(var(--space-2xl), 5vw, var(--space-3xl)); }
+section[id].formatsSection { padding-block: clamp(var(--space-2xl), 5vw, var(--space-3xl)) var(--space-l); }
+section[id].servicesSection { padding-top: var(--space-2xl); }
 .formatGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
+  align-items: stretch;
   gap: var(--space-m);
 }
-.card { min-width: 0; border: var(--border-width) solid var(--color-border); background: var(--color-surface); }
+.card { display: flex; flex-direction: column; min-width: 0; border: var(--border-width) solid var(--color-border); background: var(--color-surface); }
 .card > [data-type] { margin: 0; padding: 0; }
-.cardBody { padding: var(--space-l); }
+.cardBody { display: flex; flex: 1; flex-direction: column; padding: var(--space-l); }
 .card h3 {
   font-family: var(--font-hero-display);
   font-size: clamp(1.55rem, 2.2vw, 2.1rem);
@@ -19,7 +20,7 @@ section[id].formatsSection { padding-block: clamp(var(--space-2xl), 5vw, var(--s
 .comparison dt { color: var(--color-success); font-size: var(--font-size-small); font-weight: var(--weight-bold); }
 .comparison dd { margin: var(--space-xs) 0 0; color: var(--color-text-primary); line-height: 1.45; }
 .formatGrid .comparison dd { min-block-size: 2lh; }
-.details { margin-top: var(--space-l); border-block: var(--border-width) solid var(--color-border); }
+.details { margin-block: var(--space-l) var(--space-m); border-block: var(--border-width) solid var(--color-border); }
 .details summary {
   display: flex;
   justify-content: space-between;
@@ -39,7 +40,7 @@ section[id].formatsSection { padding-block: clamp(var(--space-2xl), 5vw, var(--s
 .detailsBody strong { color: var(--color-text-primary); }
 .detailsBody p + p, .features + p { margin-top: var(--space-m); }
 .features { display: grid; gap: var(--space-xs); margin: var(--space-xs) 0 0; padding-inline-start: 1.15em; }
-.cardAction { margin-top: var(--space-m); width: 100%; }
+.cardAction { margin-top: auto; width: 100%; }
 .serviceGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-2xl); border-top: var(--border-width) solid var(--color-text-primary); }
 .serviceCard { display: grid; grid-template-columns: 3rem minmax(0, 1fr); align-content: start; gap: var(--space-s) var(--space-l); min-width: 0; min-height: 13rem; padding: var(--space-xl) 0; border-bottom: var(--border-width) solid var(--color-border-strong); }
 .serviceIndex { grid-row: 1 / 4; color: var(--color-success); font: var(--weight-bold) var(--font-size-small)/1.4 var(--font-meta); }

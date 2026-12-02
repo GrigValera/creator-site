@@ -8,20 +8,13 @@
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; border-top: var(--border-width) solid var(--color-success); border-left: var(--border-width) solid var(--color-success); list-style: none; }
 .path { display: flex; flex-direction: column; min-height: 18rem; height: 100%; padding: clamp(1.4rem, 2.5vw, 2rem); border-right: var(--border-width) solid var(--color-success); border-bottom: var(--border-width) solid var(--color-success); background: var(--color-surface); color: var(--color-background-dark); text-decoration: none; transition: background var(--duration-normal) var(--ease-out), color var(--duration-normal) var(--ease-out); }
 .path:hover, .path:focus-visible { background: var(--color-secondary-hover); }
-.grid li:first-child .path { background: var(--color-background-dark); color: var(--color-text-on-dark); }
-.grid li:first-child .path:hover, .grid li:first-child .path:focus-visible { background: var(--color-surface-dark-raised); }
 .number { display: block; font: var(--weight-bold) var(--font-size-small)/1 var(--font-meta); letter-spacing: .06em; color: var(--color-success); }
-.grid li:first-child .number { color: var(--color-primary); }
 .copy { display: grid; gap: var(--space-s); max-width: 38rem; margin-top: var(--space-2xl); }
 .copy strong { max-width: 24ch; font-size: clamp(1.5rem, 1.9vw, 2rem); line-height: 1.08; letter-spacing: -.045em; }
 .copy span { max-width: 48ch; color: var(--color-text-primary); font-size: clamp(1rem, 1.25vw, 1.13rem); line-height: 1.5; }
-.grid li:first-child .copy span { color: var(--color-text-on-dark-muted); }
 .result { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; width: 100%; margin-top: auto; padding-top: var(--space-l); border-top: 1px solid var(--color-border); }
 .result span { color: var(--color-text-muted); font-size: .8rem; line-height: 1.4; }
 .result b { color: var(--color-success); font-size: .84rem; line-height: 1.4; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
-.grid li:first-child .result { border-color: var(--color-border-on-dark-muted); }
-.grid li:first-child .result span { color: var(--color-text-on-dark-muted); }
-.grid li:first-child .result b { color: var(--color-secondary); }
 @media (max-width: 66rem) {
   .band > section { grid-template-columns: minmax(0, .3fr) minmax(0, .7fr); gap: var(--space-xl); }
   .band > section > div:first-child h2 { font-size: clamp(2.7rem, 4.6vw, 4rem); }

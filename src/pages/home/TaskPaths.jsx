@@ -35,7 +35,7 @@ const tasks = [
 export function TaskPaths({ onSelect }) {
   return <div className={styles.band}><Section id="tasks" titleId="tasks-title">
     <SectionIntro titleId="tasks-title" label="01 / Ваша задача" title="С чего начнём?">
-      Выберите близкую ситуацию — покажем следующий шаг. Если задача другая, <a href="#contact">расскажите о ней</a>.
+      Выберите, что вам нужно. Если не знаете, с чего начать, <a href="#contact">напишите нам</a>.
     </SectionIntro>
     <ul className={styles.grid}>
       {tasks.map(({ title, description, href, route, project, outcome, action }, index) => <li key={title}>
